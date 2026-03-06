@@ -183,3 +183,23 @@ Always use `overflow-hidden` on sections that contain absolute-positioned decora
 | Gradient blobs perfectly centered                      | Offset them — `left-1/3`, `top-1/4`, etc.             |
 | White background sections mixed in                     | All sections use `#140A26` or `#24163E`               |
 | `text-gray-*` anywhere                                 | All text is white/opacity                             |
+
+---
+
+## Subconsciously Rebuild Blueprint
+
+For this project, default page order should be:
+
+1. Hero with atmospheric image background + app CTA badges
+2. Testimonial wall with 3-column quote layout (desktop)
+3. Meet expert section with FAQ and portrait
+4. Subscribe steps with 3 stacked phone visuals
+5. Issues list showcase with image and alphabetical affordance
+6. Footer with brand/nav/social/legal/contact
+
+Layout constraints for parity:
+
+- Keep long-form sections single-column on mobile for readability.
+- Convert quote walls to 3 columns only at `lg` and above.
+- Allow image-led sections to breathe: avoid wrapping portrait/device in cramped cards unless intentional.
+- Preserve obvious section boundaries via spacing + divider lines, not harsh full-black blocks.

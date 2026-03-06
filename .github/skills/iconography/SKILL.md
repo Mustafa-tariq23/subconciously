@@ -208,3 +208,15 @@ Empty states need the most care — they're the most likely to look generic:
 | Heroicons / flat outline style                  | Lucide React — consistent, geometric, 1.5 stroke |
 | Multiple different icon libraries               | Lucide React only                                |
 | Icons sized at `w-8 h-8` inline in text         | Match size to context (see size scale table)     |
+
+---
+
+## Subconsciously Rebuild Notes
+
+Use this when recreating sections from `subconsciously.com`:
+
+- Footer social icons (Instagram, YouTube, LinkedIn) should be `w-6 h-6` inside subtle circular hit areas for touch support.
+- FAQ rows should use `Plus`/`Minus` or `ChevronDown` with animated rotate on expand.
+- "How to Subscribe" step numbers are typography-first; avoid replacing the number marker with icons.
+- Hero should use minimal icon usage: avoid clutter around headline/CTAs.
+- Any decorative icon treatment must stay secondary to portrait/device imagery.

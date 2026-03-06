@@ -321,3 +321,13 @@ Or in Tailwind: use `motion-reduce:transition-none motion-reduce:animate-none` o
 | `opacity-0` on hover (invisible!)                  | `hover:opacity-80` only for disabled feel, never as a hover |
 | Generic `animate-bounce`                           | Custom keyframes that match the design language             |
 | Animations without `animation-fill-mode: both`     | Always use `both` to prevent flash-of-unstyled              |
+
+---
+
+## Subconsciously Rebuild Notes
+
+- FAQ interactions must animate open/close with height + opacity transitions, not abrupt toggles.
+- Store badge CTAs should have subtle hover lift and clear press feedback, especially on mobile.
+- Testimonial quote cards should stagger in when section enters viewport.
+- Mobile menu icon/button should animate between open and closed states.
+- Keep motion restrained in hero: one entrance cascade is enough.

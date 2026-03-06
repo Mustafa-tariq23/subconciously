@@ -256,3 +256,13 @@ If a section feels flat, run through this checklist:
 | Perfectly centered orbs                 | Symmetry = template. Offset everything           |
 | `blur-sm` on orbs                       | Too subtle. Use `blur-[100px]`+                  |
 | Multiple noise layers                   | One at root is enough; stacking makes it obvious |
+
+---
+
+## Subconsciously Rebuild Notes
+
+- Hero uses a photo background in source references; keep photo usage but add gradient overlay to match this palette.
+- Portrait/device images should be framed with soft vignettes and section-edge fades to avoid hard cutouts.
+- Avoid flat pure-black separators between sections; blend with gradient transitions.
+- Keep one atmospheric backdrop per section. Do not stack multiple competing photos and heavy orbs together.
+- Footer can be denser and darker, but still retain subtle violet/pink ambient light so it feels part of the same system.

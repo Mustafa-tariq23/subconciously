@@ -148,3 +148,23 @@ Always deliver:
 1. The TSX component (named export, typed props)
 2. Any required CSS additions (if not covered by Tailwind utilities)
 3. A usage example showing the component in context
+
+---
+
+## Subconsciously Rebuild Component Targets
+
+Prioritize these reusable components for the current project:
+
+- `SectionHeading` (supports gradient accent words)
+- `StoreBadgeRow` (Google Play + App Store badges)
+- `FaqItem` (question, answer, expanded state)
+- `StepPhoneCard` (step number, label, phone image)
+- `IssueListPanel` (alphabetized list with active state)
+- `TestimonialQuote` (stars, quote text, author)
+- `FooterNavColumn` (title + list of links)
+
+Implementation notes:
+
+- Prefer data-driven arrays for FAQ, issues, testimonials, and footer links.
+- Keep each component small and composable; avoid a single massive page component.
+- If a component repeats 2+ times, extract it.

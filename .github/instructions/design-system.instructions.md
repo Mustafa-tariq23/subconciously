@@ -9,6 +9,40 @@ This project uses a **dark, premium design language** built on deep eggplant pur
 
 ---
 
+## Website Parity Brief (subconsciously.com)
+
+When rebuilding sections inspired by `https://subconsciously.com/`, preserve the _information architecture_ and section intent, but improve visual craft with this palette.
+
+### Required Section Inventory
+
+- Hero section with atmospheric background image, strong value proposition, and app-store CTAs.
+- Social proof/testimonial wall with star ratings and short quotes.
+- "Meet Aaron" profile section with FAQ list and portrait.
+- "How to Subscribe" 3-step walkthrough with mobile mockup visuals.
+- "Master these Issues" list section with alphabetized concerns and supporting image.
+- Footer with logo lockup, nav links, social icons, legal links, and contact email.
+
+### Component Breakdown (recommended)
+
+- `HeroSection`
+- `StoreBadgeRow`
+- `QuoteColumn` + `TestimonialWall`
+- `MeetExpertSection`
+- `FaqList`
+- `SubscribeSteps`
+- `IssuesShowcase`
+- `SiteFooter`
+
+### Similar, Not Identical Rules
+
+- Keep section order and messaging intent similar; do not copy exact spacing or typography from screenshots.
+- Replace flat black backgrounds with eggplant/violet depth layers from this system.
+- Keep brand pink as a key accent for headings and CTA emphasis.
+- Prefer cleaner typographic rhythm and better mobile spacing than the source.
+- Use royalty-safe assets or placeholder assets where originals are unavailable.
+
+---
+
 ## Colour Tokens
 
 Define all colours as CSS custom properties in `globals.css` under `@theme inline` so Tailwind v4 utilities pick them up automatically.
@@ -229,3 +263,12 @@ Rules:
 | Show hover states on every interactive element | Leave clickable elements with no feedback               |
 | Use glow/shadow to highlight CTAs              | Rely solely on colour to distinguish buttons            |
 | White opacity variants for text hierarchy      | Hard-code `#999`, `#ccc`, or similar greys              |
+
+---
+
+## Delivery Quality Bar
+
+- Desktop and mobile both required. Validate all major sections at `375px`, `768px`, and `1280px` widths.
+- Keep headings short and impactful; avoid long, dense paragraphs in hero and CTA regions.
+- Ensure every section has one visual focal point: portrait, device frame, featured quote, or highlighted list.
+- All new UI must read as premium and intentional, not a direct clone or generic template.
