@@ -1,26 +1,116 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ─── Design Tokens ──────────────────────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  /* Fonts */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Backgrounds */
+  --color-bg-primary: #140a26;
+  --color-bg-secondary: #24163e;
+
+  /* Brand gradient endpoints */
+  --color-grad-start: #24163e;
+  --color-grad-end: #140a26;
+
+  /* CTA / primary action */
+  --color-cta: #e64a87;
+  --color-cta-pressed: #cc3f77;
+  --color-cta-glow: rgba(230, 74, 135, 0.22);
+
+  /* Accent */
+  --color-accent: #7a5ae6;
+  --color-accent-deep: #5e43c7;
+  --color-accent-soft: rgba(122, 90, 230, 0.12);
+
+  /* Text */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: rgba(255, 255, 255, 0.72);
+  --color-text-tertiary: rgba(255, 255, 255, 0.45);
+
+  /* Surfaces */
+  --color-card: rgba(255, 255, 255, 0.035);
+  --color-card-hover: rgba(255, 255, 255, 0.075);
+  --color-divider: rgba(255, 255, 255, 0.08);
+  --color-track: rgba(255, 255, 255, 0.1);
+
+  /* Decorative */
+  --color-ring-track: #2a2140;
+  --color-avatar-halo: rgba(139, 92, 246, 0.35);
+  --color-avatar-glow: rgba(255, 77, 143, 0.15);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ─── Base ───────────────────────────────────────────────────── */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* ─── Keyframes ─────────────────────────────────────────────── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position:  200% 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1; }
+}
+
+/* ─── Animation Utilities ───────────────────────────────────── */
+.animate-fade-up   { animation: fade-up  0.5s ease-out both; }
+.animate-fade-in   { animation: fade-in  0.4s ease-out both; }
+.animate-scale-in  { animation: scale-in 0.3s ease-out both; }
+.animate-float     { animation: float 4s ease-in-out infinite; }
+.animate-glow-pulse { animation: glow-pulse 3s ease-in-out infinite; }
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* ─── Mesh gradient helper ──────────────────────────────────── */
+.hero-mesh {
+  background:
+    radial-gradient(ellipse at 18% 0%,   rgba(122, 90, 230, 0.38) 0%, transparent 52%),
+    radial-gradient(ellipse at 82% 10%,  rgba(230, 74, 135, 0.22) 0%, transparent 48%),
+    radial-gradient(ellipse at 50% 110%, rgba(93,  67, 199, 0.28) 0%, transparent 60%),
+    var(--color-bg-primary);
+}
+
+/* ─── Reduced Motion ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-scale-in,
+  .animate-float,
+  .animate-glow-pulse,
+  .skeleton {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
