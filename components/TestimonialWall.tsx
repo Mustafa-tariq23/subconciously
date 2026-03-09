@@ -358,7 +358,10 @@ export default function TestimonialWall() {
       {/* ── Section header ───────────────────────────────────────── */}
       <div className="relative z-10 mx-auto mb-16 max-w-2xl px-4 text-center sm:mb-20">
         {/* Eyebrow badge */}
-        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-(--color-accent-soft) px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-(--color-accent)">
+        <div
+          data-aos="fade-down"
+          className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-(--color-accent-soft) px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-(--color-accent)"
+        >
           <span className="relative flex h-1.5 w-1.5">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-(--color-accent) opacity-60" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-(--color-accent)" />
@@ -369,6 +372,8 @@ export default function TestimonialWall() {
         {/* Headline */}
         <h2
           id="testimonials-heading"
+          data-aos="fade-up"
+          data-aos-delay="100"
           className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl"
         >
           <span className="text-(--color-text-primary)">50,000 Minds</span>
@@ -378,7 +383,11 @@ export default function TestimonialWall() {
           </span>
         </h2>
 
-        <p className="mt-4 text-base leading-relaxed text-(--color-text-secondary)">
+        <p
+          data-aos="fade-up"
+          data-aos-delay="200"
+          className="mt-4 text-base leading-relaxed text-(--color-text-secondary)"
+        >
           Real people. Real breakthroughs. Stop managing symptoms and start
           rewiring the source.
         </p>
@@ -404,13 +413,21 @@ export default function TestimonialWall() {
       </div>
 
       {/* ── Marquee rows ─────────────────────────────────────────── */}
-      <div className="relative z-10 flex flex-col gap-4">
+      <div
+        data-aos="fade-up"
+        data-aos-delay="100"
+        className="relative z-10 flex flex-col gap-4"
+      >
         <MarqueeRow items={ROW_A} reverse={false} accentSet={ACCENT_A} />
         <MarqueeRow items={ROW_B} reverse={true} accentSet={ACCENT_B} />
       </div>
 
       {/* ── CTA strip ────────────────────────────────────────────── */}
-      <div className="relative z-10 mt-16 px-4 text-center">
+      <div
+        data-aos="fade-up"
+        data-aos-delay="0"
+        className="relative z-10 mt-16 px-4 text-center"
+      >
         {/* Thin divider */}
         <div
           className="mx-auto mb-10 h-px max-w-xs"

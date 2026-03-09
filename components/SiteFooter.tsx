@@ -252,7 +252,11 @@ export default function SiteFooter() {
         {/* ── Main grid ──────────────────────────────────────────── */}
         <div className="grid grid-cols-1 gap-12 pb-12 md:grid-cols-2 lg:grid-cols-4 lg:gap-16">
           {/* Brand column */}
-          <div className="flex flex-col gap-4">
+          <div
+            data-aos="fade-up"
+            data-aos-delay="0"
+            className="flex flex-col gap-4"
+          >
             <div className="flex items-center gap-3">
               <div
                 className="flex h-10 w-10 items-center justify-center rounded-2xl text-base font-bold text-white"
@@ -296,8 +300,12 @@ export default function SiteFooter() {
           </div>
 
           {/* Nav columns */}
-          {NAV_COLS.map((col) => (
-            <div key={col.title}>
+          {NAV_COLS.map((col, i) => (
+            <div
+              key={col.title}
+              data-aos="fade-up"
+              data-aos-delay={String((i + 1) * 100)}
+            >
               <h4 className="mb-6 text-base font-semibold text-white">
                 {col.title}
               </h4>
@@ -323,7 +331,7 @@ export default function SiteFooter() {
           ))}
 
           {/* Contact column */}
-          <div>
+          <div data-aos="fade-up" data-aos-delay="300">
             <h4 className="mb-6 text-base font-semibold text-white">
               Get in Touch
             </h4>
@@ -356,7 +364,10 @@ export default function SiteFooter() {
         />
 
         {/* ── Bottom bar ─────────────────────────────────────────── */}
-        <div className="flex flex-col items-center justify-between gap-4 py-6 text-sm sm:flex-row">
+        <div
+          data-aos="fade-up"
+          className="flex flex-col items-center justify-between gap-4 py-6 text-sm sm:flex-row"
+        >
           <div className="flex items-center gap-5 text-(--color-text-tertiary)">
             {SOCIALS.map(({ Icon, label, href }) => (
               <a

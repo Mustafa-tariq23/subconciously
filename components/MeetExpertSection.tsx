@@ -95,7 +95,11 @@ export default function MeetExpertSection() {
         {/* ── Asymmetric 5 / 7 grid ────────────────────────────── */}
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-16 lg:items-start">
           {/* ── Portrait column (5 cols) ──────────────────────── */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
+          <div
+            data-aos="fade-right"
+            data-aos-delay="0"
+            className="lg:col-span-5 lg:sticky lg:top-28"
+          >
             {/* Portrait card */}
             <div className="relative">
               {/* Ambient behind-card glow */}
@@ -327,7 +331,11 @@ export default function MeetExpertSection() {
           </div>
 
           {/* ── Bio column (7 cols) ───────────────────────────── */}
-          <div className="lg:col-span-7 lg:pt-4">
+          <div
+            data-aos="fade-left"
+            data-aos-delay="150"
+            className="lg:col-span-7 lg:pt-4"
+          >
             {/* Eyebrow badge */}
             <div
               className="mb-7 inline-flex items-center gap-2 rounded-full border border-cta/30 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-(--color-cta)"
@@ -388,7 +396,11 @@ export default function MeetExpertSection() {
             </div>
 
             {/* Pull quotes */}
-            <div className="mt-10 space-y-4">
+            <div
+              data-aos="fade-up"
+              data-aos-delay="0"
+              className="mt-10 space-y-4"
+            >
               {PULL_QUOTES.map((q) => (
                 <div
                   key={q.source}
@@ -413,7 +425,11 @@ export default function MeetExpertSection() {
             </div>
 
             {/* CTA strip */}
-            <div className="mt-10 flex flex-col gap-4 rounded-2xl border border-(--color-divider) bg-(--color-card) p-6 sm:flex-row sm:items-center">
+            <div
+              data-aos="fade-up"
+              data-aos-delay="100"
+              className="mt-10 flex flex-col gap-4 rounded-2xl border border-(--color-divider) bg-(--color-card) p-6 sm:flex-row sm:items-center"
+            >
               <div
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white"
                 style={{

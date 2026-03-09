@@ -269,6 +269,7 @@ export default function IssuesShowcase() {
           {/* Left — headline + stats + CTA */}
           <div className="flex flex-col justify-center lg:col-span-5">
             <div
+              data-aos="fade-down"
               className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-(--color-accent)"
               style={{
                 background: "rgba(122,90,230,0.10)",
@@ -284,6 +285,8 @@ export default function IssuesShowcase() {
 
             <h2
               id="issues-heading"
+              data-aos="fade-up"
+              data-aos-delay="100"
               className="text-5xl font-bold leading-[1.1] tracking-tight sm:text-6xl"
             >
               <span className="text-(--color-text-primary)">
@@ -297,13 +300,21 @@ export default function IssuesShowcase() {
               </span>
             </h2>
 
-            <p className="mt-6 text-lg leading-relaxed text-(--color-text-secondary)">
+            <p
+              data-aos="fade-up"
+              data-aos-delay="200"
+              className="mt-6 text-lg leading-relaxed text-(--color-text-secondary)"
+            >
               Every track targets one specific issue — no vague &ldquo;general
               wellness&rdquo;. Choose what&apos;s weighing on you and press
               play.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-6">
+            <div
+              data-aos="fade-up"
+              data-aos-delay="300"
+              className="mt-8 flex flex-wrap gap-6"
+            >
               {STATS.map((s) => (
                 <div key={s.label}>
                   <p className="text-2xl font-bold text-(--color-text-primary)">
@@ -316,7 +327,11 @@ export default function IssuesShowcase() {
               ))}
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div
+              data-aos="fade-up"
+              data-aos-delay="400"
+              className="mt-8 flex flex-wrap items-center gap-4"
+            >
               <a
                 href="#"
                 className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_32px_rgba(122,90,230,0.35)] active:scale-[0.97]"
@@ -335,7 +350,11 @@ export default function IssuesShowcase() {
           </div>
 
           {/* Right — Featured session cards */}
-          <div className="flex flex-col justify-center gap-3 lg:col-span-7">
+          <div
+            data-aos="fade-left"
+            data-aos-delay="200"
+            className="flex flex-col justify-center gap-3 lg:col-span-7"
+          >
             <p className="mb-1 text-xs font-bold uppercase tracking-widest text-(--color-text-tertiary)">
               Most Listened Right Now
             </p>
@@ -383,7 +402,7 @@ export default function IssuesShowcase() {
         />
 
         {/* ── Tag cloud ───────────────────────────────────────── */}
-        <div>
+        <div data-aos="fade-up" data-aos-delay="100">
           {/* Row: label + search input */}
           <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs font-bold uppercase tracking-widest text-(--color-text-tertiary)">

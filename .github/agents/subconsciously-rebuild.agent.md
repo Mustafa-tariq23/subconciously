@@ -25,6 +25,7 @@ Recreate the section structure and messaging intent of `https://subconsciously.c
 3. Reuse the skills in `.github/skills/*/SKILL.md` where relevant.
 4. Verify spacing, contrast, hover states, and CTA clarity.
 5. Ensure every major section has one visual focal point.
+6. Apply AOS scroll-animation attributes to new sections — see `micro-interactions/SKILL.md` § Scroll-Triggered Reveals.
 
 ## Quality Checklist
 
@@ -33,3 +34,5 @@ Recreate the section structure and messaging intent of `https://subconsciously.c
 - No `bg-white`, `bg-gray-*`, or `text-gray-*` usage in final UI.
 - Mobile layout remains readable and uncluttered.
 - Interactions feel intentional, not over-animated.
+- AOS `data-aos` attributes applied to all major sections: eyebrow badges (`fade-down`), headings/text (`fade-up` with 100 ms delay steps), left columns (`fade-right`), right columns (`fade-left`).
+- `AosInit` component present in `app/layout.tsx`; AOS CSS imported inside it.

@@ -192,7 +192,7 @@ export default function FaqSection() {
 
       <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         {/* ── Section header ───────────────────────────────────── */}
-        <div className="mb-16 text-center">
+        <div data-aos="fade-up" className="mb-16 text-center">
           {/* Eyebrow */}
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-(--color-accent-soft) px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-(--color-accent)">
             <span className="relative flex h-1.5 w-1.5">
@@ -232,7 +232,7 @@ export default function FaqSection() {
         </div>
 
         {/* ── FAQ list — single centred column ─────────────────── */}
-        <div className="space-y-3">
+        <div data-aos="fade-up" data-aos-delay="100" className="space-y-3">
           {FAQS.map((faq, i) => (
             <FaqItem
               key={i}
@@ -245,7 +245,11 @@ export default function FaqSection() {
         </div>
 
         {/* ── Still have questions strip ───────────────────────── */}
-        <div className="mt-14 flex flex-col items-center gap-5 rounded-3xl border border-(--color-divider) bg-(--color-card) px-8 py-10 text-center sm:flex-row sm:text-left">
+        <div
+          data-aos="fade-up"
+          data-aos-delay="0"
+          className="mt-14 flex flex-col items-center gap-5 rounded-3xl border border-(--color-divider) bg-(--color-card) px-8 py-10 text-center sm:flex-row sm:text-left"
+        >
           {/* Decorative glow disc */}
           <div
             className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-3xl"

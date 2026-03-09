@@ -235,6 +235,75 @@ const item = { hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transiti
 
 ---
 
+## Scroll-Triggered Reveals (AOS)
+
+This project uses **AOS (Animate On Scroll) v2.3.4** for all scroll-triggered entrance animations.
+
+### Setup
+
+`components/AosInit.tsx` initialises AOS globally:
+
+```tsx
+"use client";
+import { useEffect } from "react";
+import AOS from "aos";
+import "aos/dist/aos.css";
+
+export default function AosInit() {
+  useEffect(() => {
+    AOS.init({
+      duration: 700,
+      easing: "ease-out-cubic",
+      once: true,
+      offset: 80,
+    });
+  }, []);
+  return null;
+}
+```
+
+It is rendered inside `<body>` in `app/layout.tsx`. No further imports are needed in individual components.
+
+### Attribute Strategy
+
+| Element role            | `data-aos`   | `data-aos-delay` |
+| ----------------------- | ------------ | ---------------- |
+| Section eyebrow / badge | `fade-down`  | `0`              |
+| Section heading         | `fade-up`    | `100`            |
+| Section body text       | `fade-up`    | `200`            |
+| Stat / social proof row | `fade-up`    | `300`            |
+| CTA button group        | `fade-up`    | `400`            |
+| Left column             | `fade-right` | `0`–`150`        |
+| Right column            | `fade-left`  | `100`–`300`      |
+| Stacked card/items      | `fade-up`    | `+100` per item  |
+| Marquee / tag cloud     | `fade-up`    | `100`            |
+
+### Usage Example
+
+```tsx
+<div data-aos="fade-down" className="eyebrow-badge">
+  What We Help With
+</div>
+
+<h2 data-aos="fade-up" data-aos-delay="100" className="section-heading">
+  Whatever you're carrying…
+</h2>
+
+{/* Two-column layout */}
+<div data-aos="fade-right" className="left-col"> … </div>
+<div data-aos="fade-left" data-aos-delay="200" className="right-col"> … </div>
+```
+
+### Rules
+
+- Do **not** add AOS to elements that already have their own entrance animation (e.g. `TextHoverEffect` with `IntersectionObserver`, `SplashScreen` overlay).
+- Use `once: true` in the init config — elements animate in once and stay visible.
+- Delays should be multiples of `100ms`; cap at `500ms` to avoid sluggish feels.
+- `offset: 80` keeps triggers slightly above the fold edge — don't change this per-element unless needed.
+- Respect `prefers-reduced-motion` — AOS honours the browser preference automatically when `once: true`.
+
+---
+
 ## Modal / Drawer Transitions
 
 ### Modal (scale + fade)

@@ -372,7 +372,7 @@ export default function SubscribeSteps() {
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* ── Section header ──────────────────────────────────── */}
-        <div className="mb-16 max-w-xl">
+        <div data-aos="fade-up" className="mb-16 max-w-xl">
           {/* Eyebrow */}
           <div
             className="mb-6 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-(--color-cta)"
@@ -408,7 +408,11 @@ export default function SubscribeSteps() {
         {/* ── Main 5/7 grid ───────────────────────────────────── */}
         <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-12 lg:gap-12">
           {/* Steps column — 5 cols */}
-          <div className="flex flex-col gap-4 lg:col-span-5">
+          <div
+            data-aos="fade-right"
+            data-aos-delay="100"
+            className="flex flex-col gap-4 lg:col-span-5"
+          >
             {STEPS.map((step, i) => (
               <StepCard
                 key={step.number}
@@ -439,7 +443,11 @@ export default function SubscribeSteps() {
           </div>
 
           {/* Phone visual — 7 cols */}
-          <div className="flex justify-center lg:col-span-7 lg:justify-end">
+          <div
+            data-aos="fade-left"
+            data-aos-delay="200"
+            className="flex justify-center lg:col-span-7 lg:justify-end"
+          >
             <div className="relative w-72 sm:w-80">
               {/* Ambient glow behind phone */}
               <div

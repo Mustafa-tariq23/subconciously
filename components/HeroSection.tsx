@@ -122,6 +122,8 @@ export default function HeroSection() {
           <div className="lg:col-span-7 flex flex-col justify-center space-y-7 pt-4">
             {/* Badge */}
             <div
+              data-aos="fade-down"
+              data-aos-delay="0"
               className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 self-start"
               style={{
                 border: "1px solid rgba(255,255,255,0.10)",
@@ -139,7 +141,11 @@ export default function HeroSection() {
             </div>
 
             {/* Headline */}
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tighter leading-[0.92]">
+            <h1
+              data-aos="fade-up"
+              data-aos-delay="100"
+              className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tighter leading-[0.92]"
+            >
               <span className="text-white">Rewire Your</span>
               <br />
               <span
@@ -157,6 +163,8 @@ export default function HeroSection() {
 
             {/* Description */}
             <p
+              data-aos="fade-up"
+              data-aos-delay="200"
               className="max-w-xl text-lg leading-relaxed"
               style={{ color: "rgba(255,255,255,0.65)" }}
             >
@@ -166,7 +174,11 @@ export default function HeroSection() {
             </p>
 
             {/* Social proof */}
-            <div className="flex items-center gap-4">
+            <div
+              data-aos="fade-up"
+              data-aos-delay="300"
+              className="flex items-center gap-4"
+            >
               <div className="flex -space-x-2.5">
                 {(["#7a5ae6", "#e64a87", "#5e43c7", "#a78bfa"] as string[]).map(
                   (bg, i) => (
@@ -207,7 +219,11 @@ export default function HeroSection() {
             </div>
 
             {/* CTA buttons */}
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div
+              data-aos="fade-up"
+              data-aos-delay="400"
+              className="flex flex-col sm:flex-row gap-4"
+            >
               <a
                 href="#subscribe"
                 className="group inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-sm font-bold text-white transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_12px_40px_rgba(122,90,230,0.40)] active:scale-[0.97]"
@@ -231,7 +247,12 @@ export default function HeroSection() {
               </button>
             </div>
 
-            <p className="text-sm" style={{ color: "rgba(255,255,255,0.35)" }}>
+            <p
+              data-aos="fade-up"
+              data-aos-delay="500"
+              className="text-sm"
+              style={{ color: "rgba(255,255,255,0.35)" }}
+            >
               Free to start · No credit card required
             </p>
           </div>
@@ -240,6 +261,8 @@ export default function HeroSection() {
           <div className="lg:col-span-5 space-y-5 lg:mt-8">
             {/* Stats card */}
             <div
+              data-aos="fade-left"
+              data-aos-delay="200"
               className="relative overflow-hidden rounded-3xl p-8"
               style={{
                 border: "1px solid rgba(122,90,230,0.25)",
@@ -355,6 +378,8 @@ export default function HeroSection() {
 
             {/* Trusted-by marquee card */}
             <div
+              data-aos="fade-left"
+              data-aos-delay="400"
               className="relative overflow-hidden rounded-3xl py-7"
               style={{
                 border: "1px solid rgba(122,90,230,0.25)",
