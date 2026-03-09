@@ -246,7 +246,9 @@ function TestimonialCard({
           <p className="mb-0.5 text-[13px] font-semibold leading-none text-(--color-text-primary)">
             {item.name}
           </p>
-          <p className="text-[10px] text-(--color-text-tertiary)">{item.detail}</p>
+          <p className="text-[10px] text-(--color-text-tertiary)">
+            {item.detail}
+          </p>
         </div>
       </div>
     </div>
@@ -313,8 +315,8 @@ function MarqueeRow({
 const STATS = [
   { value: "4.9★", label: "App Store rating" },
   { value: "50k+", label: "Active listeners" },
-  { value: "94%",  label: "Report real change" },
-  { value: "1M+",  label: "Sessions played" },
+  { value: "94%", label: "Report real change" },
+  { value: "1M+", label: "Sessions played" },
 ];
 
 export default function TestimonialWall() {
@@ -382,7 +384,7 @@ export default function TestimonialWall() {
         </p>
 
         {/* Stats row */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-2 gap-y-6">
+        {/* <div className="mt-10 flex flex-wrap items-center justify-center gap-x-2 gap-y-6">
           {STATS.map((s, i) => (
             <div key={s.label} className="flex items-center gap-2">
               {i > 0 && (
@@ -398,13 +400,13 @@ export default function TestimonialWall() {
               </div>
             </div>
           ))}
-        </div>
+        </div> */}
       </div>
 
       {/* ── Marquee rows ─────────────────────────────────────────── */}
       <div className="relative z-10 flex flex-col gap-4">
         <MarqueeRow items={ROW_A} reverse={false} accentSet={ACCENT_A} />
-        <MarqueeRow items={ROW_B} reverse={true}  accentSet={ACCENT_B} />
+        <MarqueeRow items={ROW_B} reverse={true} accentSet={ACCENT_B} />
       </div>
 
       {/* ── CTA strip ────────────────────────────────────────────── */}
