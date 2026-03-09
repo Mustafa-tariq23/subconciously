@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import { ChevronDown, ArrowRight } from "lucide-react";
+import { DotGrid } from "@/components/ui/DotGrid";
+import { ShimmerLine } from "@/components/ui/ShimmerLine";
+import { SectionBadge } from "@/components/ui/SectionBadge";
 
 /* ─── FAQ data ───────────────────────────────────────────────────────────── */
 
@@ -63,13 +66,9 @@ function FaqItem({
     >
       {/* Left accent bar */}
       <div
-        className={`absolute left-0 top-5 bottom-5 w-0.5 rounded-full transition-all duration-300 ${
+        className={`absolute left-0 top-5 bottom-5 w-0.5 rounded-full bg-linear-to-b from-(--color-accent) to-(--color-cta) transition-all duration-300 ${
           isOpen ? "opacity-100" : "opacity-0"
         }`}
-        style={{
-          background:
-            "linear-gradient(to bottom, var(--color-accent), var(--color-cta))",
-        }}
       />
 
       {/* Question button */}
@@ -80,17 +79,9 @@ function FaqItem({
       >
         {/* Number */}
         <span
-          className="mt-0.5 shrink-0 font-mono text-xs font-bold tabular-nums"
-          style={{
-            background: isOpen
-              ? "linear-gradient(135deg, var(--color-accent), var(--color-cta))"
-              : "none",
-            WebkitBackgroundClip: isOpen ? "text" : "unset",
-            WebkitTextFillColor: isOpen
-              ? "transparent"
-              : "var(--color-text-tertiary)",
-            color: isOpen ? "transparent" : undefined,
-          }}
+          className={`mt-0.5 shrink-0 font-mono text-xs font-bold tabular-nums ${
+            isOpen ? "gradient-brand-text" : "text-(--color-text-tertiary)"
+          }`}
         >
           {String(index + 1).padStart(2, "0")}
         </span>
@@ -146,61 +137,25 @@ export default function FaqSection() {
       className="relative overflow-hidden py-28 sm:py-36"
       aria-labelledby="faq-heading"
     >
-      {/* ── Background depth ────────────────────────────────────── */}
+      {/* Background depth */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        {/* Top-centre radial wash */}
-        <div
-          className="absolute inset-x-0 top-0 h-128"
-          style={{
-            background:
-              "radial-gradient(ellipse at 50% 0%, rgba(122,90,230,0.18) 0%, transparent 65%)",
-          }}
-        />
-        {/* Bottom violet orb */}
-        <div
-          className="absolute bottom-0 left-1/4 h-80 w-80 rounded-full blur-[110px]"
-          style={{ background: "rgba(122,90,230,0.12)" }}
-        />
-        {/* Bottom CTA orb */}
-        <div
-          className="absolute bottom-0 right-1/4 h-64 w-64 rounded-full blur-[110px]"
-          style={{ background: "rgba(230,74,135,0.09)" }}
-        />
-        {/* Top divider */}
-        <div
-          className="absolute inset-x-0 top-0 h-px"
-          style={{
-            background:
-              "linear-gradient(to right, transparent, rgba(122,90,230,0.28), transparent)",
-          }}
-        />
+        <div className="absolute inset-x-0 top-0 h-128 [background:radial-gradient(ellipse_at_50%_0%,rgba(122,90,230,0.18)_0%,transparent_65%)]" />
+        <div className="absolute bottom-0 left-1/4 h-80 w-80 rounded-full blur-[110px] bg-accent/12" />
+        <div className="absolute bottom-0 right-1/4 h-64 w-64 rounded-full blur-[110px] bg-cta/9" />
+        <ShimmerLine variant="accent" className="absolute inset-x-0 top-0" />
       </div>
 
-      {/* Dot grid */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.04]"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, rgba(255,255,255,0.9) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
-      />
+      <DotGrid className="opacity-[0.04]" />
 
       <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         {/* ── Section header ───────────────────────────────────── */}
         <div data-aos="fade-up" className="mb-16 text-center">
-          {/* Eyebrow */}
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-(--color-accent-soft) px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-(--color-accent)">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-(--color-accent) opacity-60" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-(--color-accent)" />
-            </span>
+          <SectionBadge pulse className="mb-6">
             Got Questions
-          </div>
+          </SectionBadge>
 
           {/* Headline */}
           <h2
@@ -221,14 +176,7 @@ export default function FaqSection() {
             before you press play for the first time.
           </p>
 
-          {/* Gradient divider */}
-          <div
-            className="mx-auto mt-10 h-px max-w-xs"
-            style={{
-              background:
-                "linear-gradient(to right, transparent, rgba(122,90,230,0.40), transparent)",
-            }}
-          />
+          <ShimmerLine className="mx-auto mt-10 max-w-xs" />
         </div>
 
         {/* ── FAQ list — single centred column ─────────────────── */}
@@ -250,15 +198,7 @@ export default function FaqSection() {
           data-aos-delay="0"
           className="mt-14 flex flex-col items-center gap-5 rounded-3xl border border-(--color-divider) bg-(--color-card) px-8 py-10 text-center sm:flex-row sm:text-left"
         >
-          {/* Decorative glow disc */}
-          <div
-            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-3xl"
-            style={{
-              background:
-                "linear-gradient(135deg, rgba(122,90,230,0.18), rgba(230,74,135,0.12))",
-              border: "1px solid rgba(122,90,230,0.25)",
-            }}
-          >
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-3xl bg-accent/18 border border-accent/25">
             💬
           </div>
 
@@ -274,11 +214,7 @@ export default function FaqSection() {
 
           <a
             href="mailto:hello@subconsciously.com"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_var(--color-cta-glow)] active:scale-[0.97]"
-            style={{
-              background:
-                "linear-gradient(135deg, var(--color-accent), var(--color-cta))",
-            }}
+            className="inline-flex shrink-0 items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_var(--color-cta-glow)] active:scale-[0.97] gradient-brand"
           >
             Get in Touch
             <ArrowRight className="h-4 w-4" />

@@ -1,6 +1,9 @@
 "use client";
 
 import { Award, BookOpen, Users, Zap, ShieldCheck, Play } from "lucide-react";
+import { DotGrid } from "@/components/ui/DotGrid";
+import { ShimmerLine } from "@/components/ui/ShimmerLine";
+import { SectionBadge } from "@/components/ui/SectionBadge";
 
 /* ─── Credential tiles ───────────────────────────────────────────────────── */
 
@@ -53,43 +56,17 @@ export default function MeetExpertSection() {
       aria-labelledby="meet-expert-heading"
     >
       {/* ── Background depth ─────────────────────────────────────── */}
+      {/* Background depth */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        {/* Left violet wash — follows portrait column */}
-        <div
-          className="absolute -left-32 top-0 h-full w-1/2"
-          style={{
-            background:
-              "radial-gradient(ellipse at 0% 50%, rgba(122,90,230,0.16) 0%, transparent 65%)",
-          }}
-        />
-        {/* Right pink warmth */}
-        <div
-          className="absolute -right-16 bottom-0 h-96 w-96 rounded-full blur-[130px]"
-          style={{ background: "rgba(230,74,135,0.10)" }}
-        />
-        {/* Top divider glow */}
-        <div
-          className="absolute inset-x-0 top-0 h-px"
-          style={{
-            background:
-              "linear-gradient(to right, transparent, rgba(122,90,230,0.30), transparent)",
-          }}
-        />
+        <div className="absolute -left-32 top-0 h-full w-1/2 [background:radial-gradient(ellipse_at_0%_50%,rgba(122,90,230,0.16)_0%,transparent_65%)]" />
+        <div className="absolute -right-16 bottom-0 h-96 w-96 rounded-full blur-[130px] bg-cta/10" />
+        <ShimmerLine variant="accent" className="absolute inset-x-0 top-0" />
       </div>
 
-      {/* Dot grid */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.04]"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, rgba(255,255,255,0.9) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
-      />
+      <DotGrid className="opacity-[0.04]" />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* ── Asymmetric 5 / 7 grid ────────────────────────────── */}
@@ -105,48 +82,25 @@ export default function MeetExpertSection() {
               {/* Ambient behind-card glow */}
               <div
                 aria-hidden
-                className="absolute inset-0 scale-110 rounded-3xl blur-3xl"
-                style={{
-                  background:
-                    "linear-gradient(135deg, rgba(122,90,230,0.25), rgba(230,74,135,0.18))",
-                }}
+                className="absolute inset-0 scale-110 rounded-3xl blur-3xl [background:linear-gradient(135deg,rgba(122,90,230,0.25),rgba(230,74,135,0.18))]"
               />
 
               {/* Gradient border wrapper */}
-              <div
-                className="relative rounded-3xl"
-                style={{
-                  padding: "1.5px",
-                  background:
-                    "linear-gradient(145deg, rgba(122,90,230,0.65) 0%, rgba(94,67,199,0.4) 50%, rgba(230,74,135,0.55) 100%)",
-                }}
-              >
+              <div className="relative rounded-3xl gradient-border-brand">
                 <div
-                  className="relative overflow-hidden rounded-[calc(1.5rem-1.5px)]"
-                  style={{
-                    aspectRatio: "4/5",
-                    background: "var(--color-bg-secondary)",
-                  }}
+                  className="relative overflow-hidden rounded-[calc(1.5rem-1.5px)] bg-(--color-bg-secondary)"
+                  style={{ aspectRatio: "4/5" }}
                 >
                   {/* Interior radial glow */}
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-0"
-                    style={{
-                      background:
-                        "radial-gradient(ellipse at 35% 25%, rgba(122,90,230,0.22) 0%, transparent 55%), radial-gradient(ellipse at 75% 80%, rgba(230,74,135,0.14) 0%, transparent 50%)",
-                    }}
+                    className="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_at_35%_25%,rgba(122,90,230,0.22)_0%,transparent_55%),radial-gradient(ellipse_at_75%_80%,rgba(230,74,135,0.14)_0%,transparent_50%)]"
                   />
 
                   {/* Subtle grid line decoration */}
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-0 opacity-[0.06]"
-                    style={{
-                      backgroundImage:
-                        "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)",
-                      backgroundSize: "48px 48px",
-                    }}
+                    className="pointer-events-none absolute inset-0 opacity-[0.06] [background-image:linear-gradient(rgba(255,255,255,0.6)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.6)_1px,transparent_1px)] [background-size:48px_48px]"
                   />
 
                   {/* Background "A" watermark */}
@@ -155,14 +109,8 @@ export default function MeetExpertSection() {
                     className="pointer-events-none absolute inset-0 flex items-center justify-center select-none overflow-hidden"
                   >
                     <span
-                      className="font-bold leading-none"
-                      style={{
-                        fontSize: "320px",
-                        background:
-                          "linear-gradient(135deg, rgba(122,90,230,0.08), rgba(230,74,135,0.06))",
-                        WebkitBackgroundClip: "text",
-                        WebkitTextFillColor: "transparent",
-                      }}
+                      className="font-bold leading-none gradient-brand-text"
+                      style={{ fontSize: "320px" }}
                     >
                       A
                     </span>
@@ -170,42 +118,16 @@ export default function MeetExpertSection() {
 
                   {/* Central avatar circle */}
                   <div className="absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2">
-                    <div
-                      className="flex h-36 w-36 items-center justify-center rounded-full text-5xl font-bold text-white shadow-2xl ring-4 ring-white/10"
-                      style={{
-                        background:
-                          "linear-gradient(135deg, var(--color-accent), var(--color-cta))",
-                        boxShadow:
-                          "0 0 60px rgba(122,90,230,0.35), 0 0 120px rgba(230,74,135,0.15)",
-                      }}
-                    >
+                    <div className="flex h-36 w-36 items-center justify-center rounded-full text-5xl font-bold text-white shadow-2xl ring-4 ring-white/10 gradient-brand shadow-[0_0_60px_rgba(122,90,230,0.35),0_0_120px_rgba(230,74,135,0.15)]">
                       A
                     </div>
                     {/* Halo rings */}
-                    <div
-                      className="absolute inset-0 rounded-full"
-                      style={{
-                        margin: "-12px",
-                        border: "1px solid rgba(122,90,230,0.25)",
-                      }}
-                    />
-                    <div
-                      className="absolute inset-0 rounded-full"
-                      style={{
-                        margin: "-26px",
-                        border: "1px solid rgba(122,90,230,0.12)",
-                      }}
-                    />
+                    <div className="absolute inset-0 rounded-full -m-3 border border-accent/25" />
+                    <div className="absolute inset-0 rounded-full -m-[26px] border border-accent/12" />
                   </div>
 
                   {/* Name card at bottom */}
-                  <div
-                    className="absolute inset-x-0 bottom-0 p-5"
-                    style={{
-                      background:
-                        "linear-gradient(to top, rgba(36,22,62,0.97) 0%, rgba(36,22,62,0.7) 65%, transparent 100%)",
-                    }}
-                  >
+                  <div className="absolute inset-x-0 bottom-0 p-5 [background:linear-gradient(to_top,rgba(36,22,62,0.97)_0%,rgba(36,22,62,0.7)_65%,transparent_100%)]">
                     <p className="text-xl font-bold text-(--color-text-primary)">
                       Aaron Surtees
                     </p>
@@ -220,12 +142,7 @@ export default function MeetExpertSection() {
                       ].map((b) => (
                         <span
                           key={b}
-                          className="rounded-full px-2.5 py-0.5 text-[10px] font-semibold"
-                          style={{
-                            background: "rgba(122,90,230,0.18)",
-                            color: "rgba(167,139,250,1)",
-                            border: "1px solid rgba(122,90,230,0.25)",
-                          }}
+                          className="rounded-full px-2.5 py-0.5 text-[10px] font-semibold bg-accent/18 text-[#a78bfa] border border-accent/25"
                         >
                           {b}
                         </span>
@@ -233,27 +150,12 @@ export default function MeetExpertSection() {
                     </div>
                   </div>
 
-                  {/* Top shimmer */}
-                  <div
-                    aria-hidden
-                    className="pointer-events-none absolute inset-x-0 top-0 h-px"
-                    style={{
-                      background:
-                        "linear-gradient(to right, transparent, rgba(167,139,250,0.6), transparent)",
-                    }}
-                  />
+                  <ShimmerLine className="absolute inset-x-0 top-0" />
                 </div>
               </div>
 
               {/* ── Floating "Verified" badge ─────────────────── */}
-              <div
-                className="absolute -right-4 -top-4 flex items-center gap-2 rounded-2xl border px-3.5 py-2.5 backdrop-blur-md sm:-right-5"
-                style={{
-                  background: "rgba(20,10,38,0.85)",
-                  border: "1px solid rgba(122,90,230,0.35)",
-                  boxShadow: "0 8px 32px rgba(122,90,230,0.20)",
-                }}
-              >
+              <div className="absolute -right-4 -top-4 flex items-center gap-2 rounded-2xl px-3.5 py-2.5 backdrop-blur-md sm:-right-5 bg-(--color-bg-primary)/85 border border-accent/35 shadow-[0_8px_32px_rgba(122,90,230,0.20)]">
                 <ShieldCheck className="h-4 w-4 text-(--color-accent)" />
                 <span className="text-xs font-semibold text-(--color-text-primary)">
                   Verified Expert
@@ -262,21 +164,10 @@ export default function MeetExpertSection() {
 
               {/* ── Floating audio badge ──────────────────────── */}
               <div
-                className="absolute -bottom-5 -left-4 flex items-center gap-3 rounded-2xl border px-4 py-3 backdrop-blur-md animate-float sm:-left-5"
-                style={{
-                  background: "rgba(20,10,38,0.85)",
-                  border: "1px solid rgba(230,74,135,0.30)",
-                  boxShadow: "0 8px 32px rgba(230,74,135,0.15)",
-                  animationDelay: "1.2s",
-                }}
+                className="absolute -bottom-5 -left-4 flex items-center gap-3 rounded-2xl px-4 py-3 backdrop-blur-md animate-float sm:-left-5 bg-(--color-bg-primary)/85 border border-cta/30 shadow-[0_8px_32px_rgba(230,74,135,0.15)]"
+                style={{ animationDelay: "1.2s" }}
               >
-                <div
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
-                  style={{
-                    background:
-                      "linear-gradient(135deg, var(--color-accent), var(--color-cta))",
-                  }}
-                >
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full gradient-brand">
                   <Play className="h-3 w-3 fill-white text-white ml-0.5" />
                 </div>
                 <div>
@@ -302,13 +193,7 @@ export default function MeetExpertSection() {
                     className="pointer-events-none absolute -top-4 -right-4 h-16 w-16 rounded-full blur-2xl transition-opacity duration-300 opacity-0 group-hover:opacity-100"
                     style={{ background: c.glow }}
                   />
-                  <div
-                    className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl"
-                    style={{
-                      background: "rgba(122,90,230,0.10)",
-                      border: "1px solid rgba(122,90,230,0.20)",
-                    }}
-                  >
+                  <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-accent/10 border border-accent/20">
                     <c.icon className="h-4 w-4 text-(--color-accent)" />
                   </div>
                   <p className="text-xs font-semibold leading-snug text-(--color-text-primary)">
@@ -317,14 +202,7 @@ export default function MeetExpertSection() {
                   <p className="mt-1 text-[10px] text-(--color-text-tertiary)">
                     {c.sub}
                   </p>
-                  <div
-                    aria-hidden
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-px opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                    style={{
-                      background:
-                        "linear-gradient(to right, transparent, rgba(122,90,230,0.40), transparent)",
-                    }}
-                  />
+                  <ShimmerLine className="absolute inset-x-0 bottom-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                 </div>
               ))}
             </div>
@@ -336,17 +214,9 @@ export default function MeetExpertSection() {
             data-aos-delay="150"
             className="lg:col-span-7 lg:pt-4"
           >
-            {/* Eyebrow badge */}
-            <div
-              className="mb-7 inline-flex items-center gap-2 rounded-full border border-cta/30 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-(--color-cta)"
-              style={{ background: "rgba(230,74,135,0.09)" }}
-            >
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-(--color-cta) opacity-60" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-(--color-cta)" />
-              </span>
+            <SectionBadge color="cta" pulse className="mb-7">
               Your Guide
-            </div>
+            </SectionBadge>
 
             {/* Headline */}
             <h2
@@ -364,14 +234,7 @@ export default function MeetExpertSection() {
               Director · City Hypnosis, London · 25 years of clinical practice
             </p>
 
-            {/* Gradient divider */}
-            <div
-              className="my-8 h-px"
-              style={{
-                background:
-                  "linear-gradient(to right, rgba(122,90,230,0.40), rgba(230,74,135,0.20), transparent)",
-              }}
-            />
+            <ShimmerLine className="my-8" />
 
             {/* Bio paragraphs — generous leading */}
             <div className="space-y-6 text-lg leading-[1.8] text-(--color-text-secondary)">
@@ -408,11 +271,7 @@ export default function MeetExpertSection() {
                 >
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute left-0 top-0 bottom-0 w-0.5 rounded-full"
-                    style={{
-                      background:
-                        "linear-gradient(to bottom, var(--color-accent), var(--color-cta))",
-                    }}
+                    className="pointer-events-none absolute left-0 top-0 bottom-0 w-0.5 rounded-full bg-linear-to-b from-(--color-accent) to-(--color-cta)"
                   />
                   <p className="text-base leading-relaxed text-(--color-text-secondary) italic">
                     &ldquo;{q.text}&rdquo;
@@ -430,13 +289,7 @@ export default function MeetExpertSection() {
               data-aos-delay="100"
               className="mt-10 flex flex-col gap-4 rounded-2xl border border-(--color-divider) bg-(--color-card) p-6 sm:flex-row sm:items-center"
             >
-              <div
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white"
-                style={{
-                  background:
-                    "linear-gradient(135deg, var(--color-accent), var(--color-cta))",
-                }}
-              >
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white gradient-brand">
                 <Award className="h-5 w-5" />
               </div>
               <div className="flex-1 min-w-0">
@@ -449,11 +302,7 @@ export default function MeetExpertSection() {
               </div>
               <a
                 href="#subscribe"
-                className="shrink-0 rounded-full px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_var(--color-cta-glow)] active:scale-[0.97]"
-                style={{
-                  background:
-                    "linear-gradient(135deg, var(--color-accent), var(--color-cta))",
-                }}
+                className="shrink-0 rounded-full px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_var(--color-cta-glow)] active:scale-[0.97] gradient-brand"
               >
                 Start Free
               </a>

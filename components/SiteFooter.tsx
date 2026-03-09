@@ -12,6 +12,7 @@ import {
   ArrowRight,
   Apple,
 } from "lucide-react";
+import { DotGrid } from "@/components/ui/DotGrid";
 
 /* ─── Data ───────────────────────────────────────────────────────────────── */
 
@@ -216,13 +217,7 @@ function TextHoverEffect({
 
 function FooterBg() {
   return (
-    <div
-      className="absolute inset-0 z-0"
-      style={{
-        background:
-          "radial-gradient(125% 125% at 50% 10%, rgba(20,10,38,0.85) 50%, rgba(122,90,230,0.18) 100%)",
-      }}
-    />
+    <div className="absolute inset-0 z-0 [background:radial-gradient(125%_125%_at_50%_10%,rgba(20,10,38,0.85)_50%,rgba(122,90,230,0.18)_100%)]" />
   );
 }
 
@@ -231,22 +226,12 @@ function FooterBg() {
 export default function SiteFooter() {
   return (
     <footer
-      className="relative overflow-hidden rounded-3xl m-4 sm:m-8"
-      style={{ background: "rgba(20,10,38,0.80)" }}
+      className="relative overflow-hidden rounded-3xl m-4 sm:m-8 [background:rgba(20,10,38,0.80)]"
       aria-label="Site footer"
     >
       <FooterBg />
 
-      {/* Dot grid texture */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 z-0 opacity-[0.03]"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, rgba(255,255,255,0.9) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
-      />
+      <DotGrid className="z-0 opacity-[0.03]" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-8 pt-14 sm:px-14">
         {/* ── Main grid ──────────────────────────────────────────── */}
@@ -258,13 +243,7 @@ export default function SiteFooter() {
             className="flex flex-col gap-4"
           >
             <div className="flex items-center gap-3">
-              <div
-                className="flex h-10 w-10 items-center justify-center rounded-2xl text-base font-bold text-white"
-                style={{
-                  background: "linear-gradient(135deg, #7a5ae6, #e64a87)",
-                  boxShadow: "0 0 24px rgba(122,90,230,0.45)",
-                }}
-              >
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl text-base font-bold text-white gradient-brand shadow-[0_0_24px_rgba(122,90,230,0.45)]">
                 S
               </div>
               <span className="text-2xl font-bold text-white">
@@ -278,21 +257,13 @@ export default function SiteFooter() {
             <div className="mt-1 flex flex-wrap gap-2">
               <a
                 href="#"
-                className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-(--color-text-secondary) transition-all duration-200 hover:text-white"
-                style={{
-                  background: "rgba(255,255,255,0.06)",
-                  border: "1px solid rgba(255,255,255,0.10)",
-                }}
+                className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-(--color-text-secondary) transition-all duration-200 hover:text-white glass-surface"
               >
                 <Apple className="h-3.5 w-3.5" /> App Store
               </a>
               <a
                 href="#"
-                className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-(--color-text-secondary) transition-all duration-200 hover:text-white"
-                style={{
-                  background: "rgba(255,255,255,0.06)",
-                  border: "1px solid rgba(255,255,255,0.10)",
-                }}
+                className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-(--color-text-secondary) transition-all duration-200 hover:text-white glass-surface"
               >
                 <ArrowRight className="h-3.5 w-3.5" /> Google Play
               </a>
@@ -358,10 +329,7 @@ export default function SiteFooter() {
         </div>
 
         {/* ── Divider ────────────────────────────────────────────── */}
-        <hr
-          className="border-t"
-          style={{ borderColor: "rgba(122,90,230,0.18)" }}
-        />
+        <hr className="border-t border-accent/18" />
 
         {/* ── Bottom bar ─────────────────────────────────────────── */}
         <div

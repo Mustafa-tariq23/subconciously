@@ -119,6 +119,75 @@ body {
   .animate-marquee-reverse { animation-duration: 14s; }
 }
 
+/* ─── Design Utilities ──────────────────────────────────────── */
+
+/* Dot grid — reusable across sections */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.8) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Shimmer divider lines */
+.shimmer-line-x {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(122, 90, 230, 0.45), transparent);
+}
+.shimmer-line-x-soft {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(122, 90, 230, 0.20), transparent);
+}
+.shimmer-line-x-pink {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(230, 74, 135, 0.25), transparent);
+}
+.shimmer-line-x-accent {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(122, 90, 230, 0.30), transparent);
+}
+
+/* Brand gradients */
+.gradient-brand { background: linear-gradient(135deg, #7a5ae6, #e64a87); }
+.gradient-brand-r { background: linear-gradient(to right, #7a5ae6, #e64a87); }
+.gradient-brand-text {
+  background: linear-gradient(135deg, #7a5ae6, #a78bfa, #e64a87);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glass surface */
+.glass-surface {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.glass-surface-sm {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+/* Accent card */
+.card-accent {
+  border: 1px solid rgba(122, 90, 230, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Gradient border wrapper (used for portrait card, accent testimonials) */
+.gradient-border-brand {
+  padding: 1.5px;
+  background: linear-gradient(145deg, rgba(122, 90, 230, 0.65) 0%, rgba(94, 67, 199, 0.4) 50%, rgba(230, 74, 135, 0.55) 100%);
+}
+
+/* Marquee fade masks */
+.mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+.mask-fade-x-wide {
+  mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent);
+}
+
 /* ─── Reduced Motion ────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up,

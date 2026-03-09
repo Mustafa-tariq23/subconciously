@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import { ArrowRight, Zap, Moon, Brain, Search, X } from "lucide-react";
+import { DotGrid } from "@/components/ui/DotGrid";
+import { ShimmerLine } from "@/components/ui/ShimmerLine";
+import { SectionBadge } from "@/components/ui/SectionBadge";
 
 /* ─── Issue weights ──────────────────────────────────────────────────────── */
 // 3 = featured (large gradient pill)
@@ -100,13 +103,7 @@ function Tag({ label, weight }: { label: string; weight: 1 | 2 | 3 }) {
   if (weight === 3) {
     return (
       <span
-        className="inline-flex cursor-pointer items-center rounded-full px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:scale-105"
-        style={{
-          background:
-            "linear-gradient(135deg, rgba(122,90,230,0.28), rgba(230,74,135,0.18))",
-          border: "1px solid rgba(122,90,230,0.55)",
-          boxShadow: "0 0 18px rgba(122,90,230,0.16)",
-        }}
+        className="inline-flex cursor-pointer items-center rounded-full px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:scale-105 [background:linear-gradient(135deg,rgba(122,90,230,0.28),rgba(230,74,135,0.18))] border border-accent/55 shadow-[0_0_18px_rgba(122,90,230,0.16)]"
       >
         {label}
       </span>
@@ -115,11 +112,7 @@ function Tag({ label, weight }: { label: string; weight: 1 | 2 | 3 }) {
   if (weight === 2) {
     return (
       <span
-        className="inline-flex cursor-pointer items-center rounded-full px-4 py-2 text-sm text-(--color-text-secondary) transition-all duration-200 hover:text-(--color-text-primary)"
-        style={{
-          background: "rgba(255,255,255,0.045)",
-          border: "1px solid rgba(255,255,255,0.12)",
-        }}
+        className="inline-flex cursor-pointer items-center rounded-full px-4 py-2 text-sm text-(--color-text-secondary) transition-all duration-200 hover:text-(--color-text-primary) glass-surface"
       >
         {label}
       </span>
@@ -127,11 +120,7 @@ function Tag({ label, weight }: { label: string; weight: 1 | 2 | 3 }) {
   }
   return (
     <span
-      className="inline-flex cursor-pointer items-center rounded-full px-3 py-1.5 text-xs text-(--color-text-tertiary) transition-all duration-150 hover:text-(--color-text-secondary)"
-      style={{
-        background: "rgba(255,255,255,0.025)",
-        border: "1px solid rgba(255,255,255,0.07)",
-      }}
+      className="inline-flex cursor-pointer items-center rounded-full px-3 py-1.5 text-xs text-(--color-text-tertiary) transition-all duration-150 hover:text-(--color-text-secondary) bg-white/2.5 border border-white/7"
     >
       {label}
     </span>
@@ -163,11 +152,7 @@ function FeaturedSessionCard({
 }: FeaturedItem) {
   return (
     <div
-      className="group flex items-center gap-4 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(0,0,0,0.25)] cursor-pointer"
-      style={{
-        background: "rgba(255,255,255,0.04)",
-        border: "1px solid rgba(255,255,255,0.09)",
-      }}
+      className="group flex items-center gap-4 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(0,0,0,0.25)] cursor-pointer glass-surface"
     >
       <div
         className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
@@ -225,43 +210,13 @@ export default function IssuesShowcase() {
       {/* ── Background ───────────────────────────────────────── */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-(--color-bg-secondary)" />
-        <div
-          className="absolute inset-x-0 top-0 h-128"
-          style={{
-            background:
-              "radial-gradient(ellipse at 20% 0%, rgba(122,90,230,0.22) 0%, transparent 60%)",
-          }}
-        />
-        <div
-          className="absolute right-0 bottom-0 h-96 w-96 rounded-full blur-[120px]"
-          style={{ background: "rgba(230,74,135,0.11)" }}
-        />
-        <div
-          className="absolute inset-x-0 top-0 h-px"
-          style={{
-            background:
-              "linear-gradient(to right, transparent, rgba(122,90,230,0.40), transparent)",
-          }}
-        />
-        <div
-          className="absolute inset-x-0 bottom-0 h-px"
-          style={{
-            background:
-              "linear-gradient(to right, transparent, rgba(122,90,230,0.20), transparent)",
-          }}
-        />
+        <div className="absolute inset-x-0 top-0 h-128 [background:radial-gradient(ellipse_at_20%_0%,rgba(122,90,230,0.22)_0%,transparent_60%)]" />
+        <div className="absolute right-0 bottom-0 h-96 w-96 rounded-full blur-[120px] bg-cta/11" />
+        <ShimmerLine className="absolute inset-x-0 top-0" />
+        <ShimmerLine variant="soft" className="absolute inset-x-0 bottom-0" />
       </div>
 
-      {/* Dot grid */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.035]"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, rgba(255,255,255,0.9) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
-      />
+      <DotGrid className="opacity-[0.035]" />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* ── Header: 5 / 7 split ─────────────────────────────── */}
@@ -270,17 +225,8 @@ export default function IssuesShowcase() {
           <div className="flex flex-col justify-center lg:col-span-5">
             <div
               data-aos="fade-down"
-              className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-(--color-accent)"
-              style={{
-                background: "rgba(122,90,230,0.10)",
-                border: "1px solid rgba(122,90,230,0.30)",
-              }}
             >
-              <span
-                className="h-1.5 w-1.5 rounded-full animate-pulse"
-                style={{ background: "var(--color-accent)" }}
-              />
-              What We Help With
+              <SectionBadge pulse>What We Help With</SectionBadge>
             </div>
 
             <h2
@@ -334,11 +280,7 @@ export default function IssuesShowcase() {
             >
               <a
                 href="#"
-                className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_32px_rgba(122,90,230,0.35)] active:scale-[0.97]"
-                style={{
-                  background:
-                    "linear-gradient(135deg, var(--color-accent), var(--color-cta))",
-                }}
+                className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_32px_rgba(122,90,230,0.35)] active:scale-[0.97] gradient-brand"
               >
                 Browse All Sessions
                 <ArrowRight className="h-4 w-4" />
@@ -363,21 +305,13 @@ export default function IssuesShowcase() {
             ))}
 
             <div
-              className="mt-1 flex items-center justify-between rounded-2xl px-5 py-4"
-              style={{
-                background: "rgba(122,90,230,0.07)",
-                border: "1px solid rgba(122,90,230,0.18)",
-              }}
+              className="mt-1 flex items-center justify-between rounded-2xl px-5 py-4 bg-accent/7 border border-accent/18"
             >
               <div className="flex -space-x-2">
                 {["S", "C", "O", "P"].map((l) => (
                   <span
                     key={l}
-                    className="flex h-7 w-7 items-center justify-center rounded-full text-[10px] font-bold text-white ring-2 ring-(--color-bg-secondary)"
-                    style={{
-                      background:
-                        "linear-gradient(135deg, rgba(122,90,230,0.60), rgba(230,74,135,0.50))",
-                    }}
+                    className="flex h-7 w-7 items-center justify-center rounded-full text-[10px] font-bold text-white ring-2 ring-(--color-bg-secondary) [background:linear-gradient(135deg,rgba(122,90,230,0.60),rgba(230,74,135,0.50))]"
                   >
                     {l}
                   </span>
@@ -393,13 +327,7 @@ export default function IssuesShowcase() {
         </div>
 
         {/* ── Divider ─────────────────────────────────────────── */}
-        <div
-          className="my-16 h-px w-full"
-          style={{
-            background:
-              "linear-gradient(to right, transparent, rgba(122,90,230,0.30), rgba(230,74,135,0.20), transparent)",
-          }}
-        />
+        <ShimmerLine className="my-16" />
 
         {/* ── Tag cloud ───────────────────────────────────────── */}
         <div data-aos="fade-up" data-aos-delay="100">
@@ -422,11 +350,7 @@ export default function IssuesShowcase() {
                 placeholder="Search an issue…"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="w-full rounded-full py-2.5 pl-10 pr-10 text-sm text-(--color-text-primary) placeholder:text-(--color-text-tertiary) outline-none transition-all duration-200"
-                style={{
-                  background: "rgba(255,255,255,0.05)",
-                  border: "1px solid rgba(255,255,255,0.12)",
-                }}
+                className="w-full rounded-full py-2.5 pl-10 pr-10 text-sm text-(--color-text-primary) placeholder:text-(--color-text-tertiary) outline-none transition-all duration-200 glass-surface-sm"
               />
               {query && (
                 <button
@@ -441,26 +365,17 @@ export default function IssuesShowcase() {
           </div>
 
           <div
-            className="relative overflow-hidden rounded-3xl p-6 sm:p-12"
-            style={{
-              background: "rgba(255,255,255,0.02)",
-              border: "1px solid rgba(255,255,255,0.07)",
-            }}
+            className="relative overflow-hidden rounded-3xl p-6 sm:p-12 bg-white/2 border border-white/7"
           >
             <div
               aria-hidden
-              className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
-              style={{ background: "rgba(122,90,230,0.09)" }}
+              className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl bg-accent/9"
             />
 
             {filtered.length > 0 ? (
               /* mobile: fixed-height scroll box; sm+: natural wrap */
               <div
-                className="relative max-h-64 overflow-y-auto sm:max-h-none sm:overflow-visible"
-                style={{
-                  scrollbarWidth: "thin",
-                  scrollbarColor: "rgba(122,90,230,0.35) transparent",
-                }}
+                className="relative max-h-64 overflow-y-auto sm:max-h-none sm:overflow-visible [scrollbar-width:thin] [scrollbar-color:rgba(122,90,230,0.35)_transparent]"
               >
                 <div className="flex flex-wrap items-center justify-center gap-3">
                   {filtered.map((issue) => (
@@ -493,19 +408,11 @@ export default function IssuesShowcase() {
 
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-16"
-              style={{
-                background:
-                  "linear-gradient(to right, rgba(36,22,62,0.90), transparent)",
-              }}
+              className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-16 [background:linear-gradient(to_right,rgba(36,22,62,0.90),transparent)]"
             />
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-16"
-              style={{
-                background:
-                  "linear-gradient(to left, rgba(36,22,62,0.90), transparent)",
-              }}
+              className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-16 [background:linear-gradient(to_left,rgba(36,22,62,0.90),transparent)]"
             />
           </div>
 

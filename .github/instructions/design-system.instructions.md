@@ -272,3 +272,86 @@ Rules:
 - Keep headings short and impactful; avoid long, dense paragraphs in hero and CTA regions.
 - Ensure every section has one visual focal point: portrait, device frame, featured quote, or highlighted list.
 - All new UI must read as premium and intentional, not a direct clone or generic template.
+
+---
+
+## CSS Utility Classes (`globals.css`)
+
+These classes are defined in `app/globals.css` and should be used instead of repeating inline style patterns:
+
+| Class | Purpose |
+|---|---|
+| `.dot-grid` | Dot grid background texture (radial-gradient, 28 px grid) |
+| `.shimmer-line-x` | 1 px violet shimmer divider (violet → transparent) |
+| `.shimmer-line-x-soft` | 1 px shimmer, 20% opacity (subtle) |
+| `.shimmer-line-x-pink` | 1 px pink → violet shimmer divider |
+| `.shimmer-line-x-accent` | 1 px accent → transparent shimmer |
+| `.gradient-brand` | `linear-gradient(135deg, #7a5ae6, #e64a87)` background |
+| `.gradient-brand-r` | Same gradient, left-to-right direction |
+| `.gradient-brand-text` | Applies violet→pink as `background-clip: text` fill |
+| `.glass-surface` | `rgba(255,255,255,0.04) + border rgba(0.09)` |
+| `.glass-surface-sm` | `rgba(255,255,255,0.05) + border rgba(0.12)` |
+| `.card-accent` | `rgba(255,255,255,0.04) + border rgba(accent,0.25)` |
+| `.gradient-border-brand` | 1.5 px gradient border wrapper (use `p-px` child) |
+| `.mask-fade-x` | Marquee edge fade mask (12%/88%) |
+| `.mask-fade-x-wide` | Marquee edge fade mask (18%/82%) |
+
+**Never use `style={{}}` for values that can be expressed with these utilities.**
+
+---
+
+## Reusable UI Primitives (`components/ui/`)
+
+| Component | File | Props |
+|---|---|---|
+| `<DotGrid />` | `DotGrid.tsx` | `className?` — override opacity |
+| `<ShimmerLine />` | `ShimmerLine.tsx` | `variant?: "default"\|"soft"\|"pink"\|"accent"`, `className?` |
+| `<GradientText />` | `GradientText.tsx` | `children`, `className?` |
+| `<SectionBadge />` | `SectionBadge.tsx` | `color?: "accent"\|"cta"`, `pulse?: boolean`, `className?` |
+| `<PrimaryButton />` | `Buttons.tsx` | `children`, `icon?: boolean`, `className?`, all `<a>` attrs |
+| `<GhostButton />` | `Buttons.tsx` | `children`, `className?`, all `<a>` attrs |
+
+### Usage examples
+
+```tsx
+// Dot grid — replaces backgroundImage dot pattern inline style
+<DotGrid className="opacity-[0.035]" />
+
+// Shimmer divider — replaces linear-gradient h-px inline style
+<ShimmerLine />
+<ShimmerLine variant="pink" className="my-16" />
+
+// Eyebrow badge
+<SectionBadge pulse>What We Help With</SectionBadge>
+<SectionBadge color="cta" pulse>Getting Started</SectionBadge>
+
+// Gradient text span
+<GradientText>there's a session.</GradientText>
+
+// CTA buttons
+<PrimaryButton href="#">Browse All Sessions</PrimaryButton>
+<GhostButton href="#">Learn More</GhostButton>
+```
+
+---
+
+## Inline Style Rules
+
+**Only keep `style={{}}` for legitimately dynamic runtime values:**
+
+- Template literal gradients: `` `linear-gradient(135deg, ${step.gradFrom}, ${step.gradTo})` ``
+- Computed animation delays: `` `${i * 90}ms` ``
+- Data-driven colors: `style={{ background: item.glow }}`
+- Non-standard aspect ratios: `style={{ aspectRatio: "4/5" }}`
+- Out-of-scale font sizes: `style={{ fontSize: "320px" }}`
+- SVG presentation attributes: `style={{ stroke: "rgba(122,90,230,0.22)" }}`
+
+For all other cases, use Tailwind arbitrary value syntax:
+
+```tsx
+// Complex gradients
+className="[background:radial-gradient(ellipse_at_20%_0%,rgba(122,90,230,0.22)_0%,transparent_60%)]"
+
+// Opacity fractions (Tailwind v4)
+className="bg-accent/18 bg-cta/10 bg-white/[0.025]"
+```

@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import { Download, Headphones, Sparkles, ArrowRight, Star } from "lucide-react";
+import { DotGrid } from "@/components/ui/DotGrid";
+import { ShimmerLine } from "@/components/ui/ShimmerLine";
+import { SectionBadge } from "@/components/ui/SectionBadge";
 
 /* ─── Step data ──────────────────────────────────────────────────────────── */
 
@@ -50,8 +53,7 @@ const SCREENS = [
     className="absolute inset-0 flex flex-col items-center justify-center gap-6 p-6"
   >
     <div
-      className="flex h-20 w-20 items-center justify-center rounded-3xl text-4xl shadow-xl"
-      style={{ background: "linear-gradient(135deg, #7a5ae6, #e64a87)" }}
+      className="flex h-20 w-20 items-center justify-center rounded-3xl text-4xl shadow-xl gradient-brand"
     >
       <span className="text-white font-bold text-2xl">S</span>
     </div>
@@ -66,8 +68,7 @@ const SCREENS = [
       </div>
     </div>
     <button
-      className="w-full rounded-2xl py-3.5 text-sm font-bold text-white shadow-lg"
-      style={{ background: "linear-gradient(135deg, #7a5ae6, #e64a87)" }}
+      className="w-full rounded-2xl py-3.5 text-sm font-bold text-white shadow-lg gradient-brand"
     >
       GET — Free
     </button>
@@ -93,15 +94,11 @@ const SCREENS = [
       ].map((cat) => (
         <div
           key={cat.label}
-          className="flex items-center gap-2 rounded-xl px-3 py-2.5"
-          style={{
-            background: cat.active
-              ? "linear-gradient(135deg, rgba(122,90,230,0.30), rgba(230,74,135,0.20))"
-              : "rgba(255,255,255,0.05)",
-            border: cat.active
-              ? "1px solid rgba(122,90,230,0.50)"
-              : "1px solid rgba(255,255,255,0.08)",
-          }}
+          className={`flex items-center gap-2 rounded-xl px-3 py-2.5 ${
+            cat.active
+              ? "[background:linear-gradient(135deg,rgba(122,90,230,0.30),rgba(230,74,135,0.20))] border border-accent/50"
+              : "glass-surface"
+          }`}
         >
           <span className="text-sm">{cat.emoji}</span>
           <span
@@ -114,8 +111,7 @@ const SCREENS = [
       ))}
     </div>
     <button
-      className="mt-auto w-full rounded-2xl py-3 text-sm font-bold text-white"
-      style={{ background: "linear-gradient(135deg, #7a5ae6, #e64a87)" }}
+      className="mt-auto w-full rounded-2xl py-3 text-sm font-bold text-white gradient-brand"
     >
       Find My Sessions →
     </button>
@@ -161,11 +157,7 @@ const SCREENS = [
       </div>
       <div className="h-1.5 w-full rounded-full bg-white/10">
         <div
-          className="h-full rounded-full"
-          style={{
-            width: "33%",
-            background: "linear-gradient(to right, #7a5ae6, #e64a87)",
-          }}
+          className="h-full rounded-full w-1/3 gradient-brand-r"
         />
       </div>
     </div>
@@ -178,11 +170,7 @@ const SCREENS = [
         </svg>
       </button>
       <button
-        className="flex h-14 w-14 items-center justify-center rounded-full shadow-lg"
-        style={{
-          background: "linear-gradient(135deg, #7a5ae6, #e64a87)",
-          boxShadow: "0 0 28px rgba(122,90,230,0.40)",
-        }}
+        className="flex h-14 w-14 items-center justify-center rounded-full gradient-brand shadow-[0_0_28px_rgba(122,90,230,0.40)]"
       >
         <svg
           viewBox="0 0 24 24"
@@ -331,62 +319,23 @@ export default function SubscribeSteps() {
         aria-hidden
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        {/* Centred top radial */}
-        <div
-          className="absolute inset-x-0 top-0 h-128"
-          style={{
-            background:
-              "radial-gradient(ellipse at 60% 0%, rgba(230,74,135,0.16) 0%, transparent 62%)",
-          }}
-        />
-        {/* Left violet orb */}
-        <div
-          className="absolute -left-32 top-1/3 h-96 w-96 rounded-full blur-[130px]"
-          style={{ background: "rgba(122,90,230,0.13)" }}
-        />
-        {/* Bottom right pink */}
-        <div
-          className="absolute -right-20 bottom-0 h-80 w-80 rounded-full blur-[100px]"
-          style={{ background: "rgba(230,74,135,0.10)" }}
-        />
-        {/* Top divider */}
-        <div
-          className="absolute inset-x-0 top-0 h-px"
-          style={{
-            background:
-              "linear-gradient(to right, transparent, rgba(230,74,135,0.25), transparent)",
-          }}
-        />
+        <div className="absolute inset-x-0 top-0 h-128 [background:radial-gradient(ellipse_at_60%_0%,rgba(230,74,135,0.16)_0%,transparent_62%)]" />
+        <div className="absolute -left-32 top-1/3 h-96 w-96 rounded-full blur-[130px] bg-accent/13" />
+        <div className="absolute -right-20 bottom-0 h-80 w-80 rounded-full blur-[100px] bg-cta/10" />
+        <ShimmerLine variant="pink" className="absolute inset-x-0 top-0" />
       </div>
 
-      {/* Dot grid */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.04]"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, rgba(255,255,255,0.9) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
-      />
+      <DotGrid className="opacity-[0.04]" />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* ── Section header ──────────────────────────────────── */}
         <div data-aos="fade-up" className="mb-16 max-w-xl">
           {/* Eyebrow */}
           <div
-            className="mb-6 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-(--color-cta)"
-            style={{
-              background: "rgba(230,74,135,0.09)",
-              border: "1px solid rgba(230,74,135,0.30)",
-            }}
-          >
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-(--color-cta) opacity-60" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-(--color-cta)" />
-            </span>
-            Getting Started
-          </div>
+            className="mb-6 inline-flex items-center gap-2"
+            >
+              <SectionBadge color="cta" pulse>Getting Started</SectionBadge>
+            </div>
 
           <h2
             id="subscribe-heading"
@@ -427,11 +376,7 @@ export default function SubscribeSteps() {
             <div className="mt-2 flex flex-wrap items-center gap-4">
               <a
                 href="#"
-                className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_32px_var(--color-cta-glow)] active:scale-[0.97]"
-                style={{
-                  background:
-                    "linear-gradient(135deg, var(--color-accent), var(--color-cta))",
-                }}
+                className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_32px_var(--color-cta-glow)] active:scale-[0.97] gradient-brand"
               >
                 Download Free
                 <ArrowRight className="h-4 w-4" />
@@ -509,11 +454,7 @@ export default function SubscribeSteps() {
                   {/* Bottom screen fade */}
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-16"
-                    style={{
-                      background:
-                        "linear-gradient(to top, var(--color-bg-secondary), transparent)",
-                    }}
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-16 [background:linear-gradient(to_top,var(--color-bg-secondary),transparent)]"
                   />
                 </div>
               </div>
@@ -540,13 +481,8 @@ export default function SubscribeSteps() {
 
               {/* Floating "Free Forever" badge */}
               <div
-                className="absolute -left-6 top-16 animate-float rounded-2xl px-4 py-3 backdrop-blur-md"
-                style={{
-                  background: "rgba(20,10,38,0.88)",
-                  border: "1px solid rgba(122,90,230,0.35)",
-                  boxShadow: "0 8px 32px rgba(122,90,230,0.18)",
-                  animationDelay: "0.5s",
-                }}
+                className="absolute -left-6 top-16 animate-float rounded-2xl px-4 py-3 backdrop-blur-md bg-(--color-bg-primary)/88 border border-accent/35 shadow-[0_8px_32px_rgba(122,90,230,0.18)]"
+                style={{ animationDelay: "0.5s" }}
               >
                 <p className="text-xs font-bold text-white">✨ Free to Start</p>
                 <p className="text-[10px] text-white/50">
@@ -556,13 +492,8 @@ export default function SubscribeSteps() {
 
               {/* Floating "Results" badge */}
               <div
-                className="absolute -right-6 bottom-24 animate-float rounded-2xl px-4 py-3 backdrop-blur-md"
-                style={{
-                  background: "rgba(20,10,38,0.88)",
-                  border: "1px solid rgba(230,74,135,0.30)",
-                  boxShadow: "0 8px 32px rgba(230,74,135,0.14)",
-                  animationDelay: "1.8s",
-                }}
+                className="absolute -right-6 bottom-24 animate-float rounded-2xl px-4 py-3 backdrop-blur-md bg-(--color-bg-primary)/88 border border-cta/30 shadow-[0_8px_32px_rgba(230,74,135,0.14)]"
+                style={{ animationDelay: "1.8s" }}
               >
                 <p className="text-xs font-bold text-white">94% see results</p>
                 <p className="text-[10px] text-white/50">within 4 weeks</p>

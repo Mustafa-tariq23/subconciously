@@ -139,31 +139,63 @@ These fine details are what separate handcrafted from generated:
 
 ### Shimmer line (top of card)
 
+Use the `<ShimmerLine />` primitive from `components/ui/ShimmerLine.tsx`:
+
 ```tsx
-<div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#7A5AE6]/60 to-transparent rounded-t-2xl" />
+import { ShimmerLine } from "@/components/ui/ShimmerLine";
+
+<ShimmerLine />                   // violet (default)
+<ShimmerLine variant="soft" />    // 20% opacity
+<ShimmerLine variant="pink" />    // pink → violet
+<ShimmerLine variant="accent" />  // accent → transparent
+<ShimmerLine className="my-16" /> // as a section divider with margin
+```
+
+If writing raw markup, use the CSS utility classes from `globals.css`:
+```tsx
+<div aria-hidden className="h-px w-full shimmer-line-x" />
+<div aria-hidden className="h-px w-full shimmer-line-x-pink" />
 ```
 
 ### Gradient border (highlighted card)
 
-Wrap card in a `p-px` gradient container:
+Use the `.gradient-border-brand` CSS utility class:
 
 ```tsx
-<div className="rounded-2xl p-px bg-gradient-to-br from-[#7A5AE6]/50 via-[#E64A87]/30 to-transparent">
+// Wrap card content in gradient border
+<div className="gradient-border-brand p-px rounded-2xl">
   <div className="rounded-2xl bg-[#1A0E30] p-6">{/* content */}</div>
 </div>
 ```
 
-### Dot grid background
+### Glass surfaces
+
+Use CSS utility classes instead of inline `rgba()` styles:
 
 ```tsx
-<div
-  className="absolute inset-0 opacity-[0.08]"
-  style={{
-    backgroundImage:
-      "radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px)",
-    backgroundSize: "24px 24px",
-  }}
-/>
+<div className="glass-surface rounded-2xl p-6">...</div>     // rgba(255,255,255,0.04) + border 0.09
+<div className="glass-surface-sm rounded-2xl p-4">...</div>  // rgba(255,255,255,0.05) + border 0.12
+<div className="card-accent rounded-2xl p-6">...</div>       // rgba(255,255,255,0.04) + accent border
+```
+
+### Dot grid background
+
+Use the `<DotGrid />` primitive from `components/ui/DotGrid.tsx` — no inline style needed:
+
+```tsx
+import { DotGrid } from "@/components/ui/DotGrid";
+
+// Default opacity (~0.04)
+<DotGrid />
+
+// Custom opacity
+<DotGrid className="opacity-[0.035]" />
+```
+
+If writing raw markup (not recommended), use `.dot-grid` from `globals.css`:
+
+```tsx
+<div aria-hidden className="pointer-events-none absolute inset-0 dot-grid opacity-[0.035]" />
 ```
 
 ### Inner glow ring (on focus/active)

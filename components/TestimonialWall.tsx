@@ -1,6 +1,9 @@
 "use client";
 
 import { Star, ArrowRight } from "lucide-react";
+import { DotGrid } from "@/components/ui/DotGrid";
+import { ShimmerLine } from "@/components/ui/ShimmerLine";
+import { SectionBadge } from "@/components/ui/SectionBadge";
 
 /* ─── Types ──────────────────────────────────────────────────────────────── */
 
@@ -184,30 +187,19 @@ function TestimonialCard({
           : "rounded-2xl border border-(--color-divider) bg-(--color-card)"
       }`}
     >
-      {/* Top shimmer line */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px"
-        style={{
-          background:
-            "linear-gradient(to right, transparent, rgba(122,90,230,0.45), transparent)",
-        }}
-      />
+      <ShimmerLine className="absolute inset-x-0 top-0" />
 
       {/* Ambient glow blob (accent cards only) */}
       {accent && (
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full blur-3xl"
-          style={{ background: "rgba(122,90,230,0.18)" }}
+          className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full blur-3xl bg-accent/18"
         />
       )}
 
-      {/* Oversized decorative quote mark */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-1 right-3 select-none font-serif text-8xl leading-none"
-        style={{ color: "rgba(122,90,230,0.13)" }}
+        className="pointer-events-none absolute -top-1 right-3 select-none font-serif text-8xl leading-none text-accent/13"
       >
         &ldquo;
       </div>
@@ -257,14 +249,7 @@ function TestimonialCard({
   /* Gradient-border wrapper for accent cards */
   if (accent) {
     return (
-      <div
-        className="mx-3 w-72 shrink-0 rounded-2xl"
-        style={{
-          padding: "1px",
-          background:
-            "linear-gradient(135deg, rgba(122,90,230,0.65), rgba(230,74,135,0.4))",
-        }}
-      >
+      <div className="mx-3 w-72 shrink-0 rounded-2xl gradient-border-brand p-px">
         {inner}
       </div>
     );
@@ -288,16 +273,7 @@ function MarqueeRow({
   const doubled = [...items, ...items];
 
   return (
-    <div
-      className="overflow-hidden"
-      /* Edge-fade mask for a premium fade-to-nothing effect */
-      style={{
-        maskImage:
-          "linear-gradient(to right, transparent, black 12%, black 88%, transparent)",
-        WebkitMaskImage:
-          "linear-gradient(to right, transparent, black 12%, black 88%, transparent)",
-      }}
-    >
+    <div className="overflow-hidden mask-fade-x">
       <div
         className={reverse ? "animate-marquee-reverse" : "animate-marquee"}
         style={{ display: "flex", willChange: "transform" }}
@@ -330,44 +306,20 @@ export default function TestimonialWall() {
         aria-hidden
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        {/* Top radial wash */}
-        <div
-          className="absolute inset-x-0 top-0 h-128"
-          style={{
-            background:
-              "radial-gradient(ellipse at 50% 0%, rgba(122,90,230,0.20) 0%, transparent 68%)",
-          }}
-        />
+        <div className="absolute inset-x-0 top-0 h-128 [background:radial-gradient(ellipse_at_50%_0%,rgba(122,90,230,0.20)_0%,transparent_68%)]" />
         {/* Bottom-left cta orb */}
         <div className="absolute bottom-0 left-1/4 h-96 w-96 rounded-full bg-cta/10 blur-[120px]" />
         {/* Bottom-right accent orb */}
         <div className="absolute bottom-0 right-1/4 h-80 w-80 rounded-full bg-accent/15 blur-[100px]" />
       </div>
 
-      {/* Dot grid */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.045]"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, rgba(255,255,255,0.9) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
-      />
+      <DotGrid className="opacity-[0.045]" />
 
       {/* ── Section header ───────────────────────────────────────── */}
       <div className="relative z-10 mx-auto mb-16 max-w-2xl px-4 text-center sm:mb-20">
-        {/* Eyebrow badge */}
-        <div
-          data-aos="fade-down"
-          className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-(--color-accent-soft) px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-(--color-accent)"
-        >
-          <span className="relative flex h-1.5 w-1.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-(--color-accent) opacity-60" />
-            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-(--color-accent)" />
-          </span>
+        <SectionBadge data-aos="fade-down" pulse className="mb-5">
           Real Transformations
-        </div>
+        </SectionBadge>
 
         {/* Headline */}
         <h2
@@ -428,14 +380,7 @@ export default function TestimonialWall() {
         data-aos-delay="0"
         className="relative z-10 mt-16 px-4 text-center"
       >
-        {/* Thin divider */}
-        <div
-          className="mx-auto mb-10 h-px max-w-xs"
-          style={{
-            background:
-              "linear-gradient(to right, transparent, rgba(122,90,230,0.35), transparent)",
-          }}
-        />
+        <ShimmerLine variant="soft" className="mx-auto mb-10 max-w-xs" />
 
         <p className="mb-4 text-sm text-(--color-text-tertiary)">
           Join thousands already rewiring their minds
@@ -443,11 +388,7 @@ export default function TestimonialWall() {
 
         <a
           href="#subscribe"
-          className="inline-flex items-center gap-2 rounded-full px-8 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_40px_var(--color-cta-glow)] active:scale-[0.97]"
-          style={{
-            background:
-              "linear-gradient(135deg, var(--color-accent), var(--color-cta))",
-          }}
+          className="inline-flex items-center gap-2 rounded-full px-8 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_40px_var(--color-cta-glow)] active:scale-[0.97] gradient-brand"
         >
           Start Free Today
           <ArrowRight className="h-4 w-4" />

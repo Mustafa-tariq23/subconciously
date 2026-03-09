@@ -8,6 +8,25 @@ argument-hint: 'Component name or description, e.g. "pricing card with annual to
 
 Produces components that look handcrafted — opinionated spacing, unexpected-but-deliberate layout choices, layered depth, and no cookie-cutter structure.
 
+---
+
+## Reusable UI Primitives
+
+Before building structural markup from scratch, check if a primitive handles it:
+
+| Component | Import | Purpose |
+|---|---|---|
+| `<DotGrid />` | `@/components/ui/DotGrid` | Background dot grid texture (replaces `backgroundImage` inline style) |
+| `<ShimmerLine />` | `@/components/ui/ShimmerLine` | 1 px horizontal shimmer divider. Variants: `default`, `soft`, `pink`, `accent` |
+| `<GradientText />` | `@/components/ui/GradientText` | Violet→pink gradient text span |
+| `<SectionBadge />` | `@/components/ui/SectionBadge` | Eyebrow pill badge. Props: `color="accent"\|"cta"`, `pulse` |
+| `<PrimaryButton />` | `@/components/ui/Buttons` | Gradient CTA anchor. Adds arrow icon by default |
+| `<GhostButton />` | `@/components/ui/Buttons` | Glass/ghost anchor variant |
+
+CSS utilities (in `globals.css`): `.gradient-brand`, `.gradient-brand-r`, `.gradient-brand-text`, `.glass-surface`, `.glass-surface-sm`, `.card-accent`, `.gradient-border-brand`, `.mask-fade-x`, `.mask-fade-x-wide`
+
+---
+
 ## The "Not AI-Generated" Checklist
 
 Before finalising any component, verify:
@@ -18,6 +37,7 @@ Before finalising any component, verify:
 - [ ] **Hover state is meaningfully different** — not just `opacity-80`, but translate + glow or border reveal
 - [ ] **Numbers/values use `font-mono`** for that engineered, data-driven feeling
 - [ ] **At least one detail** that a designer would add but isn't required — e.g. a subtle tag, an icon with a styled background, a small separator with a gradient
+- [ ] **Zero static `style={{}}` props** — all replaced with Tailwind classes or CSS utilities
 
 ---
 
