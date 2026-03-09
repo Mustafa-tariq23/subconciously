@@ -4,6 +4,7 @@ import MeetExpertSection from "@/components/MeetExpertSection";
 import FaqSection from "@/components/FaqSection";
 import SubscribeSteps from "@/components/SubscribeSteps";
 import IssuesShowcase from "@/components/IssuesShowcase";
+import SiteFooter from "@/components/SiteFooter";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <IssuesShowcase />
       <SubscribeSteps />
       <FaqSection />
+      <SiteFooter />
     </main>
   );
 }
