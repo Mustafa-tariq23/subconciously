@@ -3,6 +3,7 @@ import TestimonialWall from "@/components/TestimonialWall";
 import MeetExpertSection from "@/components/MeetExpertSection";
 import FaqSection from "@/components/FaqSection";
 import SubscribeSteps from "@/components/SubscribeSteps";
+import IssuesShowcase from "@/components/IssuesShowcase";
 
 export default function Home() {
   return (
@@ -10,8 +11,9 @@ export default function Home() {
       <HeroSection />
       <TestimonialWall />
       <MeetExpertSection />
-      <FaqSection />
+      <IssuesShowcase />
       <SubscribeSteps />
+      <FaqSection />
     </main>
   );
 }
