@@ -1,34 +1,11 @@
 "use client";
 
-import {
-  ArrowRight,
-  Play,
-  Star,
-  Target,
-  Crown,
-  Brain,
-  Headphones,
-  Sparkles,
-  TrendingUp,
-} from "lucide-react";
+import { ArrowRight, Crown, Play, Star, Target } from "lucide-react";
+import { TRUSTED, AVATAR_COLORS, AVATAR_LABELS } from "@/lib/constants";
 import { DotGrid } from "@/components/ui/DotGrid";
 import { ShimmerLine } from "@/components/ui/ShimmerLine";
 import { SectionBadge } from "@/components/ui/SectionBadge";
 import { GradientText } from "@/components/ui/GradientText";
-
-/* ─── Data ───────────────────────────────────────────────────────────────── */
-
-const TRUSTED = [
-  { name: "Anxiety Relief", Icon: Brain },
-  { name: "Deep Sleep", Icon: Sparkles },
-  { name: "Confidence", Icon: TrendingUp },
-  { name: "Stress & Burnout", Icon: Target },
-  { name: "Focus & Clarity", Icon: Headphones },
-  { name: "Phobia Relief", Icon: Crown },
-];
-
-const AVATAR_COLORS = ["#7a5ae6", "#e64a87", "#5e43c7", "#a78bfa"];
-const AVATAR_LABELS = ["A", "B", "C", "D"];
 
 /* ─── StatItem ───────────────────────────────────────────────────────────── */
 
@@ -62,7 +39,9 @@ function StatsCard() {
             <Target className="h-6 w-6 text-(--color-accent)" />
           </div>
           <div>
-            <div className="text-3xl font-bold tracking-tight text-white">1M+</div>
+            <div className="text-3xl font-bold tracking-tight text-white">
+              1M+
+            </div>
             <div className="text-sm text-white/50">Sessions Played</div>
           </div>
         </div>
@@ -149,7 +128,10 @@ export default function HeroSection() {
       aria-label="Hero"
     >
       {/* Gradient orbs */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
         <div className="absolute -top-48 -left-24 w-176 h-176 rounded-full blur-[140px] bg-accent/20" />
         <div className="absolute -top-16 right-0 w-lg h-128 rounded-full blur-[120px] bg-cta/14" />
         <div className="absolute bottom-0 left-1/3 w-104 h-104 rounded-full blur-[100px] bg-accent-deep/18" />
@@ -176,10 +158,13 @@ export default function HeroSection() {
       {/* Main grid */}
       <div className="relative z-10 mx-auto max-w-6xl px-4 pb-24 pt-8 sm:px-6 lg:px-8 lg:pt-12">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10 lg:items-start">
-
           {/* ── Left copy column ── */}
           <div className="lg:col-span-7 flex flex-col justify-center space-y-7 pt-4">
-            <SectionBadge data-aos="fade-down" data-aos-delay="0" className="self-start backdrop-blur-md">
+            <SectionBadge
+              data-aos="fade-down"
+              data-aos-delay="0"
+              className="self-start backdrop-blur-md"
+            >
               <Star className="w-3.5 h-3.5 text-yellow-400 fill-yellow-400" />
               #1 Hypnotherapy App
             </SectionBadge>
@@ -207,7 +192,11 @@ export default function HeroSection() {
             </p>
 
             {/* Social proof */}
-            <div data-aos="fade-up" data-aos-delay="300" className="flex items-center gap-4">
+            <div
+              data-aos="fade-up"
+              data-aos-delay="300"
+              className="flex items-center gap-4"
+            >
               <div className="flex -space-x-2.5">
                 {AVATAR_COLORS.map((bg, i) => (
                   <div
@@ -234,7 +223,11 @@ export default function HeroSection() {
             </div>
 
             {/* CTA buttons */}
-            <div data-aos="fade-up" data-aos-delay="400" className="flex flex-col sm:flex-row gap-4">
+            <div
+              data-aos="fade-up"
+              data-aos-delay="400"
+              className="flex flex-col sm:flex-row gap-4"
+            >
               <a
                 href="#subscribe"
                 className="group inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-sm font-bold text-white transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_12px_40px_rgba(122,90,230,0.40)] active:scale-[0.97] gradient-brand"
@@ -248,7 +241,11 @@ export default function HeroSection() {
               </button>
             </div>
 
-            <p data-aos="fade-up" data-aos-delay="500" className="text-sm text-white/35">
+            <p
+              data-aos="fade-up"
+              data-aos-delay="500"
+              className="text-sm text-white/35"
+            >
               Free to start · No credit card required
             </p>
           </div>

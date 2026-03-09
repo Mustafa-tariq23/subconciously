@@ -1,48 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Download, Headphones, Sparkles, ArrowRight, Star } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
+import { STEPS } from "@/lib/constants";
 import { DotGrid } from "@/components/ui/DotGrid";
 import { ShimmerLine } from "@/components/ui/ShimmerLine";
 import { SectionBadge } from "@/components/ui/SectionBadge";
-
-/* ─── Step data ──────────────────────────────────────────────────────────── */
-
-const STEPS = [
-  {
-    number: "01",
-    icon: Download,
-    label: "Download the App",
-    headline: "Find us on iOS & Android",
-    body: "Search 'Subconsciously' on the App Store or Google Play. It takes under 30 seconds to install and create your free account.",
-    accent: "rgba(122,90,230,1)",
-    glowColor: "rgba(122,90,230,0.22)",
-    gradFrom: "#7a5ae6",
-    gradTo: "#5e43c7",
-  },
-  {
-    number: "02",
-    icon: Sparkles,
-    label: "Pick Your Focus",
-    headline: "Choose what to work on",
-    body: "Browse 50+ expert-recorded sessions by category — anxiety, sleep, confidence, habits, and more. Filter by goal or let Aaron guide you.",
-    accent: "rgba(167,139,250,1)",
-    glowColor: "rgba(167,139,250,0.20)",
-    gradFrom: "#a78bfa",
-    gradTo: "#7a5ae6",
-  },
-  {
-    number: "03",
-    icon: Headphones,
-    label: "Listen & Let Go",
-    headline: "Press play, close your eyes",
-    body: "That's genuinely it. A 20–30 minute session is all it takes. Most listeners report feeling the shift before the session even ends.",
-    accent: "rgba(230,74,135,1)",
-    glowColor: "rgba(230,74,135,0.20)",
-    gradFrom: "#e64a87",
-    gradTo: "#cc3f77",
-  },
-];
 
 /* ─── Phone screen content per step ─────────────────────────────────────── */
 
@@ -52,9 +15,7 @@ const SCREENS = [
     key="s1"
     className="absolute inset-0 flex flex-col items-center justify-center gap-6 p-6"
   >
-    <div
-      className="flex h-20 w-20 items-center justify-center rounded-3xl text-4xl shadow-xl gradient-brand"
-    >
+    <div className="flex h-20 w-20 items-center justify-center rounded-3xl text-4xl shadow-xl gradient-brand">
       <span className="text-white font-bold text-2xl">S</span>
     </div>
     <div className="text-center">
@@ -67,20 +28,18 @@ const SCREENS = [
         <span className="ml-1 text-xs text-white/60">4.9 (2.1k)</span>
       </div>
     </div>
-    <button
-      className="w-full rounded-2xl py-3.5 text-sm font-bold text-white shadow-lg gradient-brand"
-    >
+    <button className="w-full rounded-2xl py-3.5 text-sm font-bold text-white shadow-lg gradient-brand">
       GET — Free
     </button>
     <p className="text-xs text-white/40">In-App Purchases Available</p>
   </div>,
 
   /* Step 2 — Category browse screen */
-  <div key="s2" className="absolute inset-0 flex flex-col gap-3 p-5 pt-6">
-    <p className="text-[11px] font-bold uppercase tracking-widest text-white/40">
+  <div key="s2" className="absolute inset-0 flex flex-col gap-3 p-5 pt-16">
+    <p className="text-[11px] text-center font-bold uppercase tracking-widest text-white/40">
       Choose Your Focus
     </p>
-    <p className="text-base font-bold text-white">
+    <p className="text-base text-center font-bold text-white">
       What would you like to work on?
     </p>
     <div className="mt-1 grid grid-cols-2 gap-2">
@@ -110,9 +69,7 @@ const SCREENS = [
         </div>
       ))}
     </div>
-    <button
-      className="mt-auto w-full rounded-2xl py-3 text-sm font-bold text-white gradient-brand"
-    >
+    <button className="mt-auto w-full rounded-2xl py-3 text-sm font-bold text-white gradient-brand">
       Find My Sessions →
     </button>
   </div>,
@@ -120,7 +77,7 @@ const SCREENS = [
   /* Step 3 — Now playing screen */
   <div
     key="s3"
-    className="absolute inset-0 flex flex-col items-center gap-4 p-6 pt-8"
+    className="absolute inset-0 flex flex-col items-center gap-4 p-6 pt-16"
   >
     <p className="text-[10px] font-semibold uppercase tracking-widest text-white/40">
       Now Playing
@@ -156,9 +113,7 @@ const SCREENS = [
         <span>28:00</span>
       </div>
       <div className="h-1.5 w-full rounded-full bg-white/10">
-        <div
-          className="h-full rounded-full w-1/3 gradient-brand-r"
-        />
+        <div className="h-full rounded-full w-1/3 gradient-brand-r" />
       </div>
     </div>
 
@@ -169,9 +124,7 @@ const SCREENS = [
           <path d="M11 19l-7-7 7-7M18 19l-7-7 7-7" />
         </svg>
       </button>
-      <button
-        className="flex h-14 w-14 items-center justify-center rounded-full gradient-brand shadow-[0_0_28px_rgba(122,90,230,0.40)]"
-      >
+      <button className="flex h-14 w-14 items-center justify-center rounded-full gradient-brand shadow-[0_0_28px_rgba(122,90,230,0.40)]">
         <svg
           viewBox="0 0 24 24"
           className="ml-0.5 h-6 w-6 fill-white text-white"
@@ -331,11 +284,11 @@ export default function SubscribeSteps() {
         {/* ── Section header ──────────────────────────────────── */}
         <div data-aos="fade-up" className="mb-16 max-w-xl">
           {/* Eyebrow */}
-          <div
-            className="mb-6 inline-flex items-center gap-2"
-            >
-              <SectionBadge color="cta" pulse>Getting Started</SectionBadge>
-            </div>
+          <div className="mb-6 inline-flex items-center gap-2">
+            <SectionBadge color="cta" pulse>
+              Getting Started
+            </SectionBadge>
+          </div>
 
           <h2
             id="subscribe-heading"
@@ -481,7 +434,7 @@ export default function SubscribeSteps() {
 
               {/* Floating "Free Forever" badge */}
               <div
-                className="absolute -left-6 top-16 animate-float rounded-2xl px-4 py-3 backdrop-blur-md bg-(--color-bg-primary)/88 border border-accent/35 shadow-[0_8px_32px_rgba(122,90,230,0.18)]"
+                className="absolute -left-15 top-10 animate-float rounded-2xl px-4 py-3 backdrop-blur-md bg-(--color-bg-primary)/88 border border-accent/35 shadow-[0_8px_32px_rgba(122,90,230,0.18)]"
                 style={{ animationDelay: "0.5s" }}
               >
                 <p className="text-xs font-bold text-white">✨ Free to Start</p>

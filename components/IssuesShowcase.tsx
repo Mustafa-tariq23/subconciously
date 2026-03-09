@@ -1,144 +1,42 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Zap, Moon, Brain, Search, X } from "lucide-react";
+import { ArrowRight, Search, X } from "lucide-react";
+import {
+  ISSUES,
+  FEATURED_SESSIONS,
+  ISSUES_STATS,
+  type FeaturedSession,
+} from "@/lib/constants";
 import { DotGrid } from "@/components/ui/DotGrid";
 import { ShimmerLine } from "@/components/ui/ShimmerLine";
 import { SectionBadge } from "@/components/ui/SectionBadge";
-
-/* ─── Issue weights ──────────────────────────────────────────────────────── */
-// 3 = featured (large gradient pill)
-// 2 = common  (medium tinted pill)
-// 1 = standard (small ghost pill)
-
-const ISSUES: { label: string; weight: 1 | 2 | 3 }[] = [
-  { label: "Addiction & Habits", weight: 2 },
-  { label: "Anger Management", weight: 1 },
-  { label: "Anxiety & Panic", weight: 3 },
-  { label: "Binge Eating", weight: 2 },
-  { label: "Body Image", weight: 2 },
-  { label: "Chronic Pain", weight: 1 },
-  { label: "Compulsive Behaviours", weight: 2 },
-  { label: "Confidence", weight: 3 },
-  { label: "Depression", weight: 3 },
-  { label: "Driving Anxiety", weight: 1 },
-  { label: "Emotional Eating", weight: 2 },
-  { label: "Exam Nerves", weight: 2 },
-  { label: "Fear of Flying", weight: 2 },
-  { label: "Fear of Rejection", weight: 2 },
-  { label: "Focus & ADHD", weight: 2 },
-  { label: "Grief & Loss", weight: 2 },
-  { label: "Guilt & Shame", weight: 1 },
-  { label: "Health Anxiety", weight: 2 },
-  { label: "Imposter Syndrome", weight: 2 },
-  { label: "Inner Child Healing", weight: 2 },
-  { label: "Insomnia", weight: 3 },
-  { label: "Low Motivation", weight: 2 },
-  { label: "Low Self-Worth", weight: 2 },
-  { label: "Mental Fog", weight: 1 },
-  { label: "Mindfulness", weight: 2 },
-  { label: "Nail Biting", weight: 1 },
-  { label: "Negative Thinking", weight: 2 },
-  { label: "OCD Tendencies", weight: 2 },
-  { label: "Overthinking", weight: 3 },
-  { label: "Performance Anxiety", weight: 2 },
-  { label: "Phobias", weight: 2 },
-  { label: "Procrastination", weight: 2 },
-  { label: "PTSD Recovery", weight: 2 },
-  { label: "Relationship Anxiety", weight: 2 },
-  { label: "Sadness & Grief", weight: 1 },
-  { label: "Self-Sabotage", weight: 2 },
-  { label: "Sleep Issues", weight: 3 },
-  { label: "Social Anxiety", weight: 3 },
-  { label: "Stress", weight: 3 },
-  { label: "Trauma", weight: 2 },
-  { label: "Weight Management", weight: 1 },
-  { label: "Worry & Rumination", weight: 2 },
-];
-
-/* ─── Featured session previews ─────────────────────────────────────────── */
-
-const FEATURED = [
-  {
-    title: "Deep Anxiety Release",
-    category: "Anxiety & Panic",
-    Icon: Zap,
-    sessions: 12,
-    duration: "28 min",
-    listeners: "18.2k",
-    gradFrom: "#7a5ae6",
-    gradTo: "#5e43c7",
-  },
-  {
-    title: "Sleep Deeply Tonight",
-    category: "Sleep Issues",
-    Icon: Moon,
-    sessions: 9,
-    duration: "32 min",
-    listeners: "14.8k",
-    gradFrom: "#4f46e5",
-    gradTo: "#7c3aed",
-  },
-  {
-    title: "Stop the Spiral",
-    category: "Overthinking",
-    Icon: Brain,
-    sessions: 5,
-    duration: "22 min",
-    listeners: "9.4k",
-    gradFrom: "#e64a87",
-    gradTo: "#7a5ae6",
-  },
-];
-
-const STATS = [
-  { value: "40+", label: "issues addressed" },
-  { value: "50k+", label: "listeners" },
-  { value: "94%", label: "see results" },
-];
 
 /* ─── Tag component ──────────────────────────────────────────────────────── */
 
 function Tag({ label, weight }: { label: string; weight: 1 | 2 | 3 }) {
   if (weight === 3) {
     return (
-      <span
-        className="inline-flex cursor-pointer items-center rounded-full px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:scale-105 [background:linear-gradient(135deg,rgba(122,90,230,0.28),rgba(230,74,135,0.18))] border border-accent/55 shadow-[0_0_18px_rgba(122,90,230,0.16)]"
-      >
+      <span className="inline-flex cursor-pointer items-center rounded-full px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:scale-105 [background:linear-gradient(135deg,rgba(122,90,230,0.28),rgba(230,74,135,0.18))] border border-accent/55 shadow-[0_0_18px_rgba(122,90,230,0.16)]">
         {label}
       </span>
     );
   }
   if (weight === 2) {
     return (
-      <span
-        className="inline-flex cursor-pointer items-center rounded-full px-4 py-2 text-sm text-(--color-text-secondary) transition-all duration-200 hover:text-(--color-text-primary) glass-surface"
-      >
+      <span className="inline-flex cursor-pointer items-center rounded-full px-4 py-2 text-sm text-(--color-text-secondary) transition-all duration-200 hover:text-(--color-text-primary) glass-surface">
         {label}
       </span>
     );
   }
   return (
-    <span
-      className="inline-flex cursor-pointer items-center rounded-full px-3 py-1.5 text-xs text-(--color-text-tertiary) transition-all duration-150 hover:text-(--color-text-secondary) bg-white/2.5 border border-white/7"
-    >
+    <span className="inline-flex cursor-pointer items-center rounded-full px-3 py-1.5 text-xs text-(--color-text-tertiary) transition-all duration-150 hover:text-(--color-text-secondary) bg-white/2.5 border border-white/7">
       {label}
     </span>
   );
 }
 
 /* ─── FeaturedSessionCard ────────────────────────────────────────────────── */
-
-type FeaturedItem = {
-  title: string;
-  category: string;
-  Icon: React.ComponentType<{ className?: string }>;
-  sessions: number;
-  duration: string;
-  listeners: string;
-  gradFrom: string;
-  gradTo: string;
-};
 
 function FeaturedSessionCard({
   title,
@@ -149,11 +47,9 @@ function FeaturedSessionCard({
   listeners,
   gradFrom,
   gradTo,
-}: FeaturedItem) {
+}: FeaturedSession) {
   return (
-    <div
-      className="group flex items-center gap-4 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(0,0,0,0.25)] cursor-pointer glass-surface"
-    >
+    <div className="group flex items-center gap-4 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(0,0,0,0.25)] cursor-pointer glass-surface">
       <div
         className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
         style={{
@@ -223,9 +119,7 @@ export default function IssuesShowcase() {
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Left — headline + stats + CTA */}
           <div className="flex flex-col justify-center lg:col-span-5">
-            <div
-              data-aos="fade-down"
-            >
+            <div data-aos="fade-down">
               <SectionBadge pulse>What We Help With</SectionBadge>
             </div>
 
@@ -261,7 +155,7 @@ export default function IssuesShowcase() {
               data-aos-delay="300"
               className="mt-8 flex flex-wrap gap-6"
             >
-              {STATS.map((s) => (
+              {ISSUES_STATS.map((s) => (
                 <div key={s.label}>
                   <p className="text-2xl font-bold text-(--color-text-primary)">
                     {s.value}
@@ -300,13 +194,11 @@ export default function IssuesShowcase() {
             <p className="mb-1 text-xs font-bold uppercase tracking-widest text-(--color-text-tertiary)">
               Most Listened Right Now
             </p>
-            {FEATURED.map((f) => (
+            {FEATURED_SESSIONS.map((f) => (
               <FeaturedSessionCard key={f.title} {...f} />
             ))}
 
-            <div
-              className="mt-1 flex items-center justify-between rounded-2xl px-5 py-4 bg-accent/7 border border-accent/18"
-            >
+            <div className="mt-1 flex items-center justify-between rounded-2xl px-5 py-4 bg-accent/7 border border-accent/18">
               <div className="flex -space-x-2">
                 {["S", "C", "O", "P"].map((l) => (
                   <span
@@ -364,9 +256,7 @@ export default function IssuesShowcase() {
             </div>
           </div>
 
-          <div
-            className="relative overflow-hidden rounded-3xl p-6 sm:p-12 bg-white/2 border border-white/7"
-          >
+          <div className="relative overflow-hidden rounded-3xl p-6 sm:p-12 bg-white/2 border border-white/7">
             <div
               aria-hidden
               className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl bg-accent/9"
@@ -374,9 +264,7 @@ export default function IssuesShowcase() {
 
             {filtered.length > 0 ? (
               /* mobile: fixed-height scroll box; sm+: natural wrap */
-              <div
-                className="relative max-h-64 overflow-y-auto sm:max-h-none sm:overflow-visible [scrollbar-width:thin] [scrollbar-color:rgba(122,90,230,0.35)_transparent]"
-              >
+              <div className="relative max-h-64 overflow-y-auto sm:max-h-none sm:overflow-visible [scrollbar-width:thin] [scrollbar-color:rgba(122,90,230,0.35)_transparent]">
                 <div className="flex flex-wrap items-center justify-center gap-3">
                   {filtered.map((issue) => (
                     <Tag

@@ -1,51 +1,10 @@
 "use client";
 
-import { Award, BookOpen, Users, Zap, ShieldCheck, Play } from "lucide-react";
+import { ShieldCheck, Play, Award } from "lucide-react";
+import { CREDENTIALS, PULL_QUOTES } from "@/lib/constants";
 import { DotGrid } from "@/components/ui/DotGrid";
 import { ShimmerLine } from "@/components/ui/ShimmerLine";
 import { SectionBadge } from "@/components/ui/SectionBadge";
-
-/* ─── Credential tiles ───────────────────────────────────────────────────── */
-
-const CREDENTIALS = [
-  {
-    icon: Award,
-    label: "Board Certified CHt",
-    sub: "GHR · GHSC registered",
-    glow: "rgba(122,90,230,0.18)",
-  },
-  {
-    icon: BookOpen,
-    label: "20+ Years Clinical Practice",
-    sub: "Private & NHS-adjacent sector",
-    glow: "rgba(230,74,135,0.14)",
-  },
-  {
-    icon: Users,
-    label: "50,000+ Lives Changed",
-    sub: "Across 60+ countries",
-    glow: "rgba(122,90,230,0.18)",
-  },
-  {
-    icon: Zap,
-    label: "Rapid Change Specialist",
-    sub: "Anxiety · Phobia · Habit",
-    glow: "rgba(230,74,135,0.14)",
-  },
-];
-
-/* ─── Pull-quotes ────────────────────────────────────────────────────────── */
-
-const PULL_QUOTES = [
-  {
-    text: "His sessions don't just relax you — they fundamentally shift how you think.",
-    source: "The Times",
-  },
-  {
-    text: "Aaron is one of the most gifted practitioners working in this field today.",
-    source: "BBC Radio 4",
-  },
-];
 
 /* ─── MeetExpertSection ──────────────────────────────────────────────────── */
 
@@ -94,40 +53,36 @@ export default function MeetExpertSection() {
                   {/* Interior radial glow */}
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_at_35%_25%,rgba(122,90,230,0.22)_0%,transparent_55%),radial-gradient(ellipse_at_75%_80%,rgba(230,74,135,0.14)_0%,transparent_50%)]"
+                    className="pointer-events-none absolute inset-0 z-10 [background:radial-gradient(ellipse_at_50%_0%,rgba(122,90,230,0.12)_0%,transparent_60%)]"
                   />
 
                   {/* Subtle grid line decoration */}
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-0 opacity-[0.06] [background-image:linear-gradient(rgba(255,255,255,0.6)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.6)_1px,transparent_1px)] [background-size:48px_48px]"
+                    className="pointer-events-none absolute inset-0 opacity-[0.04] bg-[linear-gradient(rgba(255,255,255,0.6)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.6)_1px,transparent_1px)] bg-size-[48px_48px]"
                   />
 
-                  {/* Background "A" watermark */}
+                  {/* Full-bleed portrait photo */}
+                  <img
+                    src="https://fastly.picsum.photos/id/22/4434/3729.jpg?hmac=fjZdkSMZJNFgsoDh8Qo5zdA_nSGUAWvKLyyqmEt2xs0"
+                    alt="Aaron Surtees"
+                    className="absolute inset-0 h-full w-full object-cover object-top"
+                  />
+
+                  {/* Gradient scrim — fades photo into card bg at bottom */}
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-0 flex items-center justify-center select-none overflow-hidden"
-                  >
-                    <span
-                      className="font-bold leading-none gradient-brand-text"
-                      style={{ fontSize: "320px" }}
-                    >
-                      A
-                    </span>
-                  </div>
+                    className="pointer-events-none absolute inset-0 [background:linear-gradient(to_top,rgba(18,10,35,1)_0%,rgba(18,10,35,0.55)_45%,transparent_72%)]"
+                  />
 
-                  {/* Central avatar circle */}
-                  <div className="absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2">
-                    <div className="flex h-36 w-36 items-center justify-center rounded-full text-5xl font-bold text-white shadow-2xl ring-4 ring-white/10 gradient-brand shadow-[0_0_60px_rgba(122,90,230,0.35),0_0_120px_rgba(230,74,135,0.15)]">
-                      A
-                    </div>
-                    {/* Halo rings */}
-                    <div className="absolute inset-0 rounded-full -m-3 border border-accent/25" />
-                    <div className="absolute inset-0 rounded-full -m-[26px] border border-accent/12" />
-                  </div>
+                  {/* Subtle accent tint overlay */}
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_at_30%_0%,rgba(122,90,230,0.18)_0%,transparent_55%),radial-gradient(ellipse_at_80%_90%,rgba(230,74,135,0.10)_0%,transparent_50%)]"
+                  />
 
                   {/* Name card at bottom */}
-                  <div className="absolute inset-x-0 bottom-0 p-5 [background:linear-gradient(to_top,rgba(36,22,62,0.97)_0%,rgba(36,22,62,0.7)_65%,transparent_100%)]">
+                  <div className="absolute inset-x-0 bottom-0 z-10 p-5">
                     <p className="text-xl font-bold text-(--color-text-primary)">
                       Aaron Surtees
                     </p>
@@ -150,7 +105,7 @@ export default function MeetExpertSection() {
                     </div>
                   </div>
 
-                  <ShimmerLine className="absolute inset-x-0 top-0" />
+                  <ShimmerLine className="absolute inset-x-0 top-0 z-20" />
                 </div>
               </div>
 
@@ -163,7 +118,7 @@ export default function MeetExpertSection() {
               </div>
 
               {/* ── Floating audio badge ──────────────────────── */}
-              <div
+              {/* <div
                 className="absolute -bottom-5 -left-4 flex items-center gap-3 rounded-2xl px-4 py-3 backdrop-blur-md animate-float sm:-left-5 bg-(--color-bg-primary)/85 border border-cta/30 shadow-[0_8px_32px_rgba(230,74,135,0.15)]"
                 style={{ animationDelay: "1.2s" }}
               >
@@ -178,7 +133,7 @@ export default function MeetExpertSection() {
                     & The Times
                   </p>
                 </div>
-              </div>
+              </div> */}
             </div>
 
             {/* ── Credential tiles grid ─────────────────────── */}

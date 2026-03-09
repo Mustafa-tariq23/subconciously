@@ -5,43 +5,7 @@ import { ChevronDown, ArrowRight } from "lucide-react";
 import { DotGrid } from "@/components/ui/DotGrid";
 import { ShimmerLine } from "@/components/ui/ShimmerLine";
 import { SectionBadge } from "@/components/ui/SectionBadge";
-
-/* ─── FAQ data ───────────────────────────────────────────────────────────── */
-
-const FAQS = [
-  {
-    q: "What exactly is clinical hypnotherapy?",
-    a: "Clinical hypnotherapy is a guided, evidence-based practice that helps you enter a deeply relaxed, focused state — a gateway to your subconscious mind. In this receptive state, unhelpful beliefs and patterns held below conscious awareness can finally be updated at their root, rather than managed on the surface.",
-  },
-  {
-    q: "How is this different from meditation apps?",
-    a: "Meditation builds awareness of your thoughts. Hypnotherapy actively rewrites the scripts driving those thoughts. It's the difference between watching a habit and dissolving it at its source. Both are valuable — but if deep change is the goal, hypnotherapy works on a different layer entirely.",
-  },
-  {
-    q: "How many sessions until I notice something?",
-    a: "Most listeners feel a meaningful shift within 1–3 sessions. Lasting transformation typically consolidates over 4–8 weeks of consistent listening. That said, many people report a turning point after a single breakthrough session — it depends on the issue and your readiness to change.",
-  },
-  {
-    q: "Is it safe? Will I lose control?",
-    a: "Completely safe. You remain aware and in full control throughout every session — you simply become very relaxed. You cannot be made to act against your will. You can pause or stop at any point. There are no side effects beyond feeling noticeably calmer afterwards.",
-  },
-  {
-    q: "What issues does the app cover?",
-    a: "The library spans anxiety, sleep, confidence, phobias, performance pressure, habit change, grief, self-worth, focus, relationships, procrastination, and more. Aaron adds new sessions monthly based on listener requests, so the catalogue continues to grow.",
-  },
-  {
-    q: "Why audio — can this really work without an in-person session?",
-    a: "The subconscious responds to voice, tone, and language — not physical proximity. Audio hypnotherapy has strong clinical backing, and because you can listen anywhere, you actually do it consistently. Consistency is what produces results; convenience is what makes consistency possible.",
-  },
-  {
-    q: "Can I listen while falling asleep?",
-    a: "Yes — and for many issues, that's actually the optimal time. The hypnagogic state (the window between waking and sleep) is one of the most receptive states for the subconscious. Aaron's sessions are specifically crafted to work in both active and passive listening modes.",
-  },
-  {
-    q: "Do I need headphones?",
-    a: "Headphones are recommended for the best experience, but not required. A quiet space matters more than the delivery method. Binaural elements in some tracks do benefit from stereo separation, so earphones will give you the full effect on those sessions.",
-  },
-];
+import { FAQS } from "@/lib/constants";
 
 /* ─── FaqItem ────────────────────────────────────────────────────────────── */
 

@@ -2,62 +2,9 @@
 
 import React, { useRef, useEffect, useState } from "react";
 import { motion } from "motion/react";
-import {
-  Instagram,
-  Twitter,
-  Youtube,
-  Mail,
-  Phone,
-  MapPin,
-  ArrowRight,
-  Apple,
-} from "lucide-react";
+import { ArrowRight, Apple } from "lucide-react";
+import { NAV_COLS, CONTACT, SOCIALS, LEGAL } from "@/lib/constants";
 import { DotGrid } from "@/components/ui/DotGrid";
-
-/* ─── Data ───────────────────────────────────────────────────────────────── */
-
-const NAV_COLS = [
-  {
-    title: "Product",
-    links: [
-      { label: "How It Works", href: "#" },
-      { label: "Browse Sessions", href: "#" },
-      { label: "Pricing", href: "#" },
-      { label: "Download App", href: "#" },
-    ],
-  },
-  {
-    title: "Issues",
-    links: [
-      { label: "Anxiety & Panic", href: "#" },
-      { label: "Sleep Issues", href: "#" },
-      { label: "Confidence", href: "#" },
-      { label: "View All 40+", href: "#", pulse: true },
-    ],
-  },
-];
-
-const CONTACT = [
-  {
-    Icon: Mail,
-    text: "hello@subconsciously.com",
-    href: "mailto:hello@subconsciously.com",
-  },
-  { Icon: Phone, text: "+44 20 0000 0000", href: "tel:+442000000000" },
-  { Icon: MapPin, text: "London, United Kingdom", href: undefined },
-];
-
-const SOCIALS = [
-  { Icon: Instagram, label: "Instagram", href: "#" },
-  { Icon: Twitter, label: "X / Twitter", href: "#" },
-  { Icon: Youtube, label: "YouTube", href: "#" },
-];
-
-const LEGAL = [
-  { label: "Privacy Policy", href: "#" },
-  { label: "Terms of Use", href: "#" },
-  { label: "Cookie Settings", href: "#" },
-];
 
 /* ─── TextHoverEffect ────────────────────────────────────────────────────── */
 
