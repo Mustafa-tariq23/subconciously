@@ -5,7 +5,6 @@ import { ArrowRight, Search, X } from "lucide-react";
 import {
   ISSUES,
   FEATURED_SESSIONS,
-  ISSUES_STATS,
   type FeaturedSession,
 } from "@/lib/constants";
 import { DotGrid } from "@/components/ui/DotGrid";
@@ -154,23 +153,6 @@ export default function IssuesShowcase() {
             <div
               data-aos="fade-up"
               data-aos-delay="300"
-              className="mt-8 flex flex-wrap gap-6"
-            >
-              {ISSUES_STATS.map((s) => (
-                <div key={s.label}>
-                  <p className="text-2xl font-bold text-(--color-text-primary)">
-                    {s.value}
-                  </p>
-                  <p className="text-xs text-(--color-text-tertiary)">
-                    {s.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div
-              data-aos="fade-up"
-              data-aos-delay="400"
               className="mt-8 flex flex-wrap items-center gap-4"
             >
               <a

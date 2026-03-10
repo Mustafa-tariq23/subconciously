@@ -12,7 +12,7 @@ export default function MeetExpertSection() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden py-28 sm:py-36"
+      className="relative overflow-hidden py-20"
       aria-labelledby="meet-expert-heading"
     >
       {/* ── Background depth ─────────────────────────────────────── */}

@@ -4,6 +4,7 @@ import MeetExpertSection from "@/components/MeetExpertSection";
 import FaqSection from "@/components/FaqSection";
 import SubscribeSteps from "@/components/SubscribeSteps";
 import IssuesShowcase from "@/components/IssuesShowcase";
+import StatsBanner from "@/components/StatsBanner";
 import SiteFooter from "@/components/SiteFooter";
 
 export default function Home() {
@@ -12,6 +13,7 @@ export default function Home() {
       <HeroSection />
       <TestimonialWall />
       <MeetExpertSection />
+      <StatsBanner />
       <IssuesShowcase />
       <SubscribeSteps />
       <FaqSection />
