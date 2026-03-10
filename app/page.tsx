@@ -8,7 +8,7 @@ import SiteFooter from "@/components/SiteFooter";
 
 export default function Home() {
   return (
-    <main className="bg-(--color-bg-primary)">
+    <main className="bg-(--color-bg-primary) pt-[68px]">
       <HeroSection />
       <TestimonialWall />
       <MeetExpertSection />

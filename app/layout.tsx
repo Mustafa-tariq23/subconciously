@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import SplashScreen from "@/components/SplashScreen";
 import AosInit from "@/components/AosInit";
+import SiteNav from "@/components/SiteNav";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,6 +33,7 @@ export default function RootLayout({
       >
         <SplashScreen />
         <AosInit />
+        <SiteNav />
         {/* Global noise overlay for film-grain depth */}
         <div
           aria-hidden

@@ -100,6 +100,7 @@ export default function IssuesShowcase() {
 
   return (
     <section
+      id="issues"
       className="relative overflow-hidden py-28 sm:py-36"
       aria-labelledby="issues-heading"
     >

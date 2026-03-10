@@ -134,6 +134,7 @@ function MarqueeRow({
 export default function TestimonialWall() {
   return (
     <section
+      id="testimonials"
       className="relative overflow-hidden py-24 sm:py-32"
       aria-labelledby="testimonials-heading"
     >

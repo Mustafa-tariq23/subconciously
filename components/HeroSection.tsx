@@ -142,7 +142,7 @@ export default function HeroSection() {
       <ShimmerLine className="absolute inset-x-0 top-0 z-10" />
 
       {/* Nav */}
-      <nav className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-4 py-6 sm:px-6 lg:px-8">
+      {/* <nav className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-4 py-6 sm:px-6 lg:px-8">
         <span className="text-xl font-bold tracking-tight text-white">
           Sub<GradientText>consciously</GradientText>
         </span>
@@ -153,7 +153,7 @@ export default function HeroSection() {
           Get the App
           <ArrowRight className="w-3.5 h-3.5" />
         </a>
-      </nav>
+      </nav> */}
 
       {/* Main grid */}
       <div className="relative z-10 mx-auto max-w-6xl px-4 pb-24 pt-8 sm:px-6 lg:px-8 lg:pt-12">

@@ -98,6 +98,7 @@ export default function FaqSection() {
 
   return (
     <section
+      id="faq"
       className="relative overflow-hidden py-28 sm:py-36"
       aria-labelledby="faq-heading"
     >

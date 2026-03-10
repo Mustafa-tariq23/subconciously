@@ -11,6 +11,7 @@ import { SectionBadge } from "@/components/ui/SectionBadge";
 export default function MeetExpertSection() {
   return (
     <section
+      id="about"
       className="relative overflow-hidden py-28 sm:py-36"
       aria-labelledby="meet-expert-heading"
     >

@@ -264,6 +264,7 @@ export default function SubscribeSteps() {
 
   return (
     <section
+      id="how-it-works"
       className="relative overflow-hidden py-28 sm:py-36"
       aria-labelledby="subscribe-heading"
     >
