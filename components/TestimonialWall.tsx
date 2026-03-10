@@ -119,7 +119,7 @@ function MarqueeRow({
     <div className="overflow-hidden mask-fade-x">
       <div
         className={reverse ? "animate-marquee-reverse" : "animate-marquee"}
-        style={{ display: "flex", willChange: "transform" }}
+        style={{ display: "inline-flex", willChange: "transform" }}
       >
         {doubled.map((item, i) => (
           <TestimonialCard key={i} item={item} accent={accentSet.has(i)} />
