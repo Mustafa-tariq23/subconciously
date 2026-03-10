@@ -73,7 +73,7 @@ export default function SiteNav() {
               <li key={href}>
                 <button
                   onClick={() => handleNav(href)}
-                  className="rounded-lg px-3.5 py-2 text-sm font-medium text-(--color-text-secondary) transition-colors duration-150 hover:text-white hover:bg-white/6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
+                  className="rounded-lg cursor-pointer px-3.5 py-2 text-sm font-medium text-(--color-text-secondary) transition-colors duration-150 hover:text-white hover:bg-white/6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
                 >
                   {label}
                 </button>
@@ -85,7 +85,7 @@ export default function SiteNav() {
           <div className="hidden items-center gap-3 md:flex">
             <button
               onClick={() => handleNav("#how-it-works")}
-              className="flex items-center gap-1.5 rounded-full bg-linear-to-r from-(--color-accent) to-(--color-cta) px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_20px_rgba(122,90,230,0.35)] transition-all duration-200 hover:shadow-[0_0_28px_rgba(122,90,230,0.55)] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
+              className="flex cursor-pointer items-center gap-1.5 rounded-full bg-linear-to-r from-(--color-accent) to-(--color-cta) px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_20px_rgba(122,90,230,0.35)] transition-all duration-200 hover:shadow-[0_0_28px_rgba(122,90,230,0.55)] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
             >
               Get the App
               <ArrowRight className="h-3.5 w-3.5" />
