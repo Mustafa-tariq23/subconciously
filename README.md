@@ -37,4 +37,4 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## Website ScreenShot
 
-- (./ss.png)
+- ![Website Screenshot](./ss.png) <!-- This is the correct relative path format for a screenshot located in the same directory as your README.md file -->
